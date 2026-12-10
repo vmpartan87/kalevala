@@ -28,15 +28,15 @@ button:disabled{cursor:default}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2{font-family:var(--fh);font-weight:700;text-wrap:balance;line-height:1.05}
 small{font-size:.8em;opacity:.8}
-.g{filter:grayscale(1) sepia(.5) contrast(1.1) brightness(1.08)}
+.g{display:inline-block;color:#ece2cb}
+.gl{display:block;width:1.2em;height:1.2em}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 body::before{content:"";position:fixed;inset:-20%;background:radial-gradient(42% 26% at 22% 8%,rgba(111,211,181,.16),transparent 70%),radial-gradient(30% 20% at 80% 4%,rgba(111,211,181,.09),transparent 70%),radial-gradient(70% 38% at 50% 110%,rgba(143,42,31,.5),transparent 72%);animation:aur 20s ease-in-out infinite alternate;pointer-events:none}
 @keyframes aur{to{transform:translate3d(4%,2%,0) rotate(3deg)}}
 
 /* runko */
-#app{position:relative;height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto;padding-top:env(safe-area-inset-top)}
-#nav{padding-bottom:env(safe-area-inset-bottom)}
+#app{position:relative;height:100%;display:flex;flex-direction:column;max-width:760px;margin:0 auto}
 #top{display:flex;align-items:center;gap:10px;padding:10px 16px 6px}
 #top h1{font-size:1.7rem;font-weight:900;color:var(--gold);letter-spacing:.01em;flex:1;text-shadow:0 2px 0 #000}
 .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(228,218,196,.14);font-weight:700;font-variant-numeric:tabular-nums}
@@ -68,11 +68,13 @@ p.note{font-size:.92rem;opacity:.8;margin:8px 0;max-width:60ch}
 .art::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 55%,rgba(228,218,196,.2),transparent 58%)}
 .tV{--tc:#1c3a55}.tT{--tc:#47264f}.tK{--tc:#6e3519}
 .tV .art,.mc.tV{background-image:var(--scV)}.tT .art,.mc.tT{background-image:var(--scT)}.tK .art,.mc.tK{background-image:var(--scK)}
-.emo,.mc .e{position:relative;filter:grayscale(1) sepia(.5) contrast(1.1) brightness(1.1) drop-shadow(0 .05em .12em rgba(0,0,0,.8))}
+.emo,.mc .e{position:relative;color:#ece2cb;filter:drop-shadow(0 .05em .1em rgba(0,0,0,.85))}
 .emo{font-size:3.7em;line-height:1}
-.emo svg,.mc .e svg{width:1.3em;height:1.3em;display:block}
+.emo .gl{width:1.32em;height:1.32em}.mc .e .gl{width:1.3em;height:1.3em}
+.nd .gl{width:1.35em;height:1.35em}.ln .g{vertical-align:-.2em;margin-right:1px}.ln .gl{width:1.2em;height:1.2em}
+.nd.done .g,.nd.cur .g{color:#ece2cb}
 .card .dk svg{width:1.05em;height:1.05em;display:block}
-.r3 .emo,.mc.r3 .e{filter:grayscale(1) sepia(1) saturate(2.4) brightness(1.08) drop-shadow(0 0 .14em rgba(240,190,90,.85))}
+.r3 .emo,.mc.r3 .e{color:#f3d07a;filter:drop-shadow(0 0 .14em rgba(240,190,90,.8))}
 .nm{font:700 1.02em/1.1 var(--fb);padding:.3em .3em .34em;color:var(--bone);background:var(--tc);border-top:1px solid rgba(228,218,196,.25);text-wrap:balance}
 .tx{min-height:4.4em;font-size:.84em;line-height:1.16;padding:.4em .5em .5em;display:grid;place-items:center}
 .card.sm .tx{display:none}
@@ -94,23 +96,29 @@ p.note{font-size:.92rem;opacity:.8;margin:8px 0;max-width:60ch}
 .slot{width:var(--gw);aspect-ratio:5/7;border-radius:7px;border:2px dashed rgba(228,218,196,.25)}
 
 /* polku */
-.yr{display:flex;align-items:baseline;gap:10px;margin:4px 0 10px}
+.yr{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}
+.omen{display:block;width:100%;text-align:left;margin:0 0 10px;padding:8px 12px;border-radius:8px;background:rgba(216,161,60,.1);border:1px solid rgba(216,161,60,.4);font-size:.95rem;line-height:1.25}
+.omen b{color:#e6b964}
+.turn .om{display:block;font:400 .72rem/1 var(--fb);color:#e6b964;text-align:right;text-decoration:underline}
 .yr b{font:700 1.5rem var(--fh)}
-.path{display:flex;flex-direction:column;gap:7px}
-.sea{--sc:#c2aa6c;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 20%,transparent),rgba(255,255,255,.03));border-left:4px solid var(--sc)}
-.sea>b{flex:0 0 4.3em;font:700 1rem var(--fd);color:var(--sc)}
+#view.vhome{display:flex;flex-direction:column}
+.path{--nd:min(clamp(26px,4.4vh,42px),calc((min(100vw,760px) - 162px)/7.25));flex:1 0 auto;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.sea{--sc:#c2aa6c;flex:1 1 0;min-height:calc(var(--nd)*1.25 + 14px);max-height:96px;display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 20%,transparent),rgba(255,255,255,.03));border-left:4px solid var(--sc)}
+.sea>b{flex:0 0 4.3em;font:700 1rem/1.1 var(--fd);color:var(--sc)}
+.sea>b small{display:block;margin-top:2px;font:400 .76rem var(--fb);color:var(--bone);opacity:.65}
 .s1{--sc:#7d9cbd}.s2{--sc:#6fd3b5}.s3{--sc:#c0483a}.s4{--sc:#9a8fc4}
 .nodes{flex:1;display:flex;align-items:center;justify-content:space-between;gap:3px}
-.nd{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;background:rgba(0,0,0,.45);border:2px solid transparent;flex:none}
-.nd.lock{font:700 .82rem var(--fb);opacity:.5}
+.nd{width:var(--nd);height:var(--nd);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--nd)*.5);background:rgba(0,0,0,.45);border:2px solid transparent;flex:none}
+.nd.lock{font-family:var(--fb);font-weight:700;font-size:calc(var(--nd)*.42);opacity:.5}
 .nd.done{border-color:var(--sc);background:color-mix(in srgb,var(--sc) 24%,#09090c)}
 .nd.cur{border-color:var(--gold);animation:pulse 1.2s ease-in-out infinite alternate}
 .nd.on{box-shadow:0 0 0 3px var(--bone)}
-.nd.boss{width:40px;height:40px;font-size:20px;border-radius:8px;border-color:#b8842c}
+.nd.boss{width:calc(var(--nd)*1.25);height:calc(var(--nd)*1.25);font-size:calc(var(--nd)*.62);border-radius:8px;border-color:#b8842c}
 .nd.boss.lock{opacity:.75}
+.nd.sc,.nd.boss.lock.sc{opacity:1;border-style:dashed;border-color:var(--gold);animation:pulse 1.2s ease-in-out infinite alternate}
 @keyframes pulse{to{box-shadow:0 0 0 5px rgba(216,161,60,.35)}}
 .more{font-size:.9rem;opacity:.8}
-.opp{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(228,218,196,.14)}
+.opp{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:14px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(228,218,196,.14)}
 .oav,.bt-top .av{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5d5863,#26232b 70%,#0d0c10);box-shadow:0 0 0 2px #b8842c,0 4px 14px rgba(0,0,0,.6)}
 .oav{width:72px;height:72px;font-size:40px}
 .ot h2{font-size:1.45rem}
@@ -131,16 +139,20 @@ p.note{font-size:.92rem;opacity:.8;margin:8px 0;max-width:60ch}
 .rp{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
 .pack .rp .big{margin:0;font-size:1.02rem;padding:9px 6px 10px;background:var(--tc);color:var(--bone);box-shadow:0 4px 0 #000}
 .rk.tM{--tc:#27402f}
-.kelo{display:block;width:min(240px,60vw);margin:4px auto 0;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+.kelo{display:block;width:min(280px,70vw);margin:4px auto 0;filter:drop-shadow(0 10px 20px rgba(0,0,0,.8)) drop-shadow(0 0 34px rgba(200,84,26,.16))}
+.kemb{animation:emb 3.4s ease-in-out infinite alternate}
+@keyframes emb{from{opacity:.55}to{opacity:1}}
 .kc{text-align:center}.kc b{font:900 2.2rem var(--fd);color:var(--gold)}
 .perk{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:.97rem;opacity:.75}
 .perk span{flex:0 0 1.4em;text-align:center;opacity:.5}.perk.has span{opacity:1;color:var(--gold)}
 .perk.has{opacity:1}
+.perk.now{box-shadow:inset 3px 0 0 var(--gold);padding-left:10px;background:rgba(216,161,60,.08)}
+.perk b{color:#e6b964}
 .sleep{margin:14px 0 6px;text-align:center}
 .stat{font-size:.9rem;opacity:.75;text-align:center;margin-top:10px}
 
 /* taistelu */
-#battle{position:fixed;inset:0;z-index:20;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 46%,#221c20,#09090c 78%)}
+#battle{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 46%,#221c20,#09090c 78%)}
 #battle>*{width:100%;max-width:760px;margin-left:auto;margin-right:auto}
 .bt-top{display:flex;align-items:center;gap:12px;padding:8px 12px 6px}
 .bt-top .av{width:36px;height:36px;font-size:21px}
@@ -230,8 +242,19 @@ p.note{font-size:.92rem;opacity:.8;margin:8px 0;max-width:60ch}
 #intro.s2 .it,#intro.s2 .is{display:block;animation:rise .8s backwards}
 #intro.s2 .is{animation-delay:.25s}
 #intro.s2 .big{display:inline-block;animation:rise .8s .5s backwards}
-.iskip{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+.iskip{position:absolute;right:16px;bottom:16px}
+#rot{display:none;position:fixed;inset:0;z-index:90;background:var(--night);place-items:center;text-align:center;padding:24px;font:700 1.5rem var(--fh);color:var(--gold)}
+@media (orientation:landscape) and (max-height:480px){#rot{display:grid}}
 textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid rgba(228,218,196,.25);background:rgba(0,0,0,.4);color:inherit;font:12px/1.3 ui-monospace,monospace;padding:8px}
+/* GitHub-versio: koko näyttö käyttöön. 100dvh täyttää näytön myös iPhonen kotinäyttösovelluksena, jossa 100 % jää vajaaksi. */
+html,body,#app,#battle,#intro,#modal,#fx{height:var(--apph,100vh)}
+@supports (height:100dvh){html,body,#app,#battle,#intro,#modal,#fx{height:var(--apph,100dvh)}}
+#battle,#intro,#modal,#fx{inset:0 0 auto 0}
+#app{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+#nav{padding-bottom:env(safe-area-inset-bottom)}
+#battle{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#modal{padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.iskip{bottom:calc(16px + env(safe-area-inset-bottom))}
 </style>
 </head>
 <body>
@@ -264,6 +287,7 @@ textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid rgba(228,
   <button class="sec iskip" data-a="iskip">Ohita</button>
 </div>
 <canvas id="fx"></canvas>
+<div id="rot"><p>Käännä puhelin pystyasentoon,<br>niin sota jatkuu.</p></div>
 
 <script>
 /*ENGINE*/
@@ -278,11 +302,12 @@ const own=(g,s)=>g.locs.flatMap(L=>L.sides[s]);
 const brd=g=>g.locs.flatMap(L=>L.sides[0].concat(L.sides[1]));
 const al=(g,c)=>sd(g,c.l,c.o).filter(x=>x!==c);
 const fo=(g,c)=>sd(g,c.l,opp(c.o)).slice();
-const cap=(g,l)=>LOC[g.locs[l].id].cap||4;
+const cap=(g,l)=>Math.min(LOC[g.locs[l].id].cap||4,(g.om&&g.om.cap)||4);
 const room=(g,l,s)=>sd(g,l,s).length<cap(g,l);
 const prot=(g,c)=>!!C[c.id].immune||sd(g,c.l,c.o).some(x=>x!==c&&C[x.id].guard);
 const flag=(g,s,k)=>own(g,s).reduce((a,c)=>a+(C[c.id][k]||0),0);
 function pw(g,ci){const d=C[ci.id];let p=ci.b+ci.m;const b=LOC[g.locs[ci.l].id].bonus;if(b)p+=b(d);
+  const om=g.om;if(om){if(om.t===d.t)p+=1;if(om.lo&&d.c>=1&&d.c<=2)p+=1;if(om.hi&&d.c>=5)p+=2}
   for(const s of brd(g)){if(s===ci)continue;const a=C[s.id].aura;if(a){let v=a(s,ci);if(v<0&&prot(g,ci))v=0;p+=v}}
   if(d.self)p+=d.self(g,ci);return p}
 const lp=(g,l,s)=>sd(g,l,s).reduce((a,c)=>a+pw(g,c),0);
@@ -364,7 +389,7 @@ def('pilvi','Myrskypilvi',0,0,'T',-1,'🌩️','Vuoron lopussa: vahvin viholline
 def('ikijaa','Pohjan Pakkanen',0,4,'T',-1,'🧊','Aina: jokainen vihollinen täällä −1.','Puree varpaat ensin. Sitten loput.',{aura:(s,t)=>t.o!==s.o&&t.l===s.l?-1:0});
 def('vartio','Untamon Vartija',0,3,'K',-1,'🛡️','','Seisoo, kunnes käsketään kaatua.');
 // Lisäkortit: Metsola
-def('lepakko','Yölepakko',2,2,'M',0,'🦇','Tullessaan: +3, jos on vuoro 5 tai 6.','Päivällä se nukkuu. Sinun kannattaisi nukkua yöllä.',{rev:(g,c)=>{if(g.turn>=5)mod(g,c,3)}});
+def('lepakko','Yölepakko',2,2,'M',0,'🦇','Tullessaan: +3 pelin kahdella viimeisellä vuorolla.','Päivällä se nukkuu. Sinun kannattaisi nukkua yöllä.',{rev:(g,c)=>{if(g.turn>=g.T-1)mod(g,c,3)}});
 def('rotta','Sitkeä Rotta',1,1,'M',0,'🐀','Kun tämä tuhoutuu: palaa käteesi 2 voimakkaampana.','Selvisi rutosta, tulvasta ja kissasta. Sinä olet sille tavallinen tiistai.',{die:(g,c)=>give(g,c.o,'rotta',c.bo+2)});
 def('karju','Hiiden Karju',4,6,'M',0,'🐗','Tullessaan: puskee heikoimman vihollisen täältä toiseen paikkaan.','Ei väistä. Ei ole koskaan tarvinnut.',{rev:(g,c)=>{const t=worst(g,fo(g,c));if(!t||prot(g,t))return;const o=[0,1,2].filter(l=>l!==c.l&&room(g,l,t.o));if(o.length)move(g,t,o[rnd(o.length)])}});
 def('ahma','Ahma',3,3,'M',1,'🦡','Tullessaan: syö heikoimman muun korttisi täällä ja saa sen voiman kaksinkertaisena.','Syö kaverinkin, jos on nälkä. On aina nälkä.',{rev:(g,c)=>{const t=worst(g,al(g,c));if(t){const p=Math.max(0,pw(g,t));if(kill(g,t))mod(g,c,2*p)}}});
@@ -422,10 +447,10 @@ function play(g,s,h,l){const d=C[h.id],ts=d.toEnemy?opp(s):s;if(!room(g,l,ts))re
   const L=LOC[g.locs[l].id];if(L.draw&&g.drawn[s]!==g.turn){g.drawn[s]=g.turn;draw(g,s)}
   if(d.rev){d.rev(g,ci,s);if(L.twice&&sd(g,ci.l,ci.o).includes(ci))d.rev(g,ci,s)}
   return ci}
-function startTurn(g){g.turn++;g.tp=[[],[]];for(const s of[0,1]){draw(g,s);g.en[s]=Math.max(0,g.turn+g.nb[s]+flag(g,s,'en'));g.nb[s]=0}}
-function newGame(pd,ed,o){const g={turn:0,uid:0,locs:o.locs.map(id=>({id,sides:[[],[]]})),hand:[[],[]],deck:[shuf(pd),shuf(ed)],en:[0,0],nb:[0,0],tp:[[],[]],drawn:[0,0],over:false};
+function startTurn(g){g.turn++;g.tp=[[],[]];for(const s of[0,1]){draw(g,s);g.en[s]=Math.max(0,g.turn+g.nb[s]+flag(g,s,'en')+((g.om&&g.om.en)||0));g.nb[s]=0}}
+function newGame(pd,ed,o){const g={turn:0,uid:0,locs:o.locs.map(id=>({id,sides:[[],[]]})),hand:[[],[]],deck:[shuf(pd),shuf(ed)],en:[0,0],nb:[0,0],tp:[[],[]],drawn:[0,0],over:false,om:o.om||null,T:(o.om&&o.om.T)||6};
   for(const s of[0,1])for(const h of g.deck[s])h.u=++g.uid;
-  for(let i=0;i<(o.h0||3);i++)draw(g,0);for(let i=0;i<3;i++)draw(g,1);
+  const xh=(o.om&&o.om.h)||0;for(let i=0;i<(o.h0||3)+xh;i++)draw(g,0);for(let i=0;i<3+xh;i++)draw(g,1);
   (o.tok||[]).forEach(([l,id])=>summon(g,1,l,id,0));
   startTurn(g);return g}
 function lead(g){const w=[0,0],t=[0,0],ln=[];for(let l=0;l<3;l++){const a=lp(g,l,0),b=lp(g,l,1);t[0]+=a;t[1]+=b;ln.push(a>b?0:b>a?1:-1);if(a>b)w[0]++;else if(b>a)w[1]++}
@@ -439,9 +464,9 @@ async function resolve(g,plays,step){const first=lead(g).win===1?1:0;
     if(step)await step(ci,s,h)}
   for(const ci of brd(g)){const e=C[ci.id].end;if(e&&sd(g,ci.l,ci.o).includes(ci))e(g,ci)}
   if(step)await step(null,-1);
-  if(g.turn>=6)g.over=true;else startTurn(g)}
+  if(g.turn>=g.T)g.over=true;else startTurn(g)}
 function evalB(g,s){let v=0;for(let l=0;l<3;l++){const d=lp(g,l,s)-lp(g,l,opp(s));v+=Math.tanh(d/5)*10+d*.25}
-  const left=6-g.turn;if(left>0)v+=(g.nb[s]-g.nb[opp(s)])*2+g.hand[s].length*.3;
+  const left=g.T-g.turn;if(left>0)v+=(g.nb[s]-g.nb[opp(s)])*2+g.hand[s].length*.3;
   for(const c of own(g,s)){const d=C[c.id];if(d.grow)v+=d.grow*left*.8;if(d.en||d.disc)v+=left*1.5}
   return v}
 function aiPlan(g,s,noise,dumb){const hand=g.hand[s],n=hand.length;let bp=[],bs=-1e9;
@@ -463,6 +488,173 @@ function aiPlan(g,s,noise,dumb){const hand=g.hand[s],n=hand.length;let bp=[],bs=
   return bp}
 function aiDo(g,s,u,l){const i=g.hand[s].findIndex(h=>h.u===u);const h=g.hand[s].splice(i,1)[0];play(g,s,h,l)}
 /*END-ENGINE*/
+/* ---------- kuvitus: omat kalliomaalausten ja rautakauden koristeiden henkiset merkit, ei emojeja ---------- */
+const GLY=(()=>{
+const K='#15131a';
+const p=(d,w)=>`<path d="${d}"${w?` stroke-width="${w}"`:''}/>`;
+const l=(d,w)=>`<path d="${d}" fill="none"${w?` stroke-width="${w}"`:''}/>`;
+const c=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const d=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke="none"/>`;
+const e=(x,y,rx,ry,rot)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"${rot?` transform="rotate(${rot} ${x} ${y})"`:''}/>`;
+const o=(x,y,r,w)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke-width="${w||2.4}"/>`;
+const kc=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${K}" stroke="none"/>`;
+const kl=(dd,w)=>`<path d="${dd}" fill="none" stroke="${K}" stroke-width="${w||1.8}"/>`;
+const kp=dd=>`<path d="${dd}" fill="${K}" stroke="none"/>`;
+const ke=(x,y,rx,ry)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${K}" stroke="none"/>`;
+const wv=(y,w,x0,n)=>{let s=`M${x0??4} ${y}`;for(let i=0;i<(n??4);i++)s+='q3.5 -4.5 7 0t7 0';return l(s,w||2.4)};
+const rot=(a,s,cx,cy)=>`<g transform="rotate(${a} ${cx??32} ${cy??32})">${s}</g>`;
+const fade=(s,a)=>`<g opacity="${a||.45}">${s}</g>`;
+function man(a){a=a||{};const x=a.x??32,hy=a.hy??14,hr=a.hr??5.5,sh=hy+hr+3.5,hip=a.hip??38,g=a.g??56,sp=a.sp??7;
+  let s=c(x,hy,hr);
+  if(a.skirt)s+=p(`M${x} ${sh-1}L${x-10} ${g-7}H${x+10}Z`,3)+l(`M${x-4} ${g-6}V${g}M${x+4} ${g-6}V${g}`,3);
+  else s+=l(`M${x} ${sh-1}V${hip}`,5.5)+l(`M${x} ${hip}L${x-sp} ${g}M${x} ${hip}L${x+sp} ${g}`,4);
+  for(const h of a.arms||[[x-11,sh+14],[x+11,sh+14]])s+=l(h.length>2?`M${x} ${sh+2}L${h[0]} ${h[1]}L${h[2]} ${h[3]}`:`M${x} ${sh+2}L${h[0]} ${h[1]}`,3.4);
+  if(a.beard)s+=p(`M${x-4.5} ${hy+2}L${x} ${hy+hr+9}L${x+4.5} ${hy+2}Z`,2);
+  return s}
+function beast(a){const x=a.x??13,w=a.w??30,h=a.h??13,y=a.y??33,leg=a.leg??13,hr=a.hr??5.5,sn=a.sn??6,HX=a.hx??x+w+6,HY=a.hy??y-8,g=y+h/2+leg-2,by=y+h/2-3,fx=x+w-5,bx=x+5,lw=a.lw||3.6;
+  let s=e(x+w/2,y,w/2,h/2);
+  s+=l(`M${bx} ${by}L${bx-2} ${g}M${bx+5} ${by}L${bx+6} ${g}M${fx-5} ${by}L${fx-6} ${g}M${fx} ${by}L${fx+2} ${g}`,lw);
+  s+=l(`M${x+w-6} ${y-1}L${HX-1} ${HY+1}`,a.nw||7);
+  s+=e(HX,HY,hr,hr*.82)+p(`M${HX+hr-3} ${HY-hr*.5}L${HX+hr+sn} ${HY+1.5}L${HX+hr-3} ${HY+hr*.6}Z`,2.4)+kc(HX+1.5,HY-1.2,1.1);
+  const ex=HX-2,ey=HY-hr*.7,tx=x+1,ty=y-2;
+  if(a.ear==='pt')s+=p(`M${ex-3} ${ey+1}L${ex-2} ${ey-7}L${ex+3} ${ey}Z`,2);
+  if(a.ear==='rd')s+=c(ex-1,ey-1.5,2.6);
+  if(a.ear==='long')s+=l(`M${ex-1} ${ey}L${ex-5} ${ey-13}M${ex+2} ${ey}L${ex+1} ${ey-13}`,3.2);
+  if(a.tail==='down')s+=l(`M${tx} ${ty}Q${tx-8} ${ty+2} ${tx-7} ${ty+13}`,a.tw||3.6);
+  if(a.tail==='up')s+=l(`M${tx} ${ty}Q${tx-9} ${ty-2} ${tx-8} ${ty-13}`,a.tw||3.6);
+  if(a.tail==='bush')s+=p(`M${tx+1} ${ty}Q${tx-12} ${ty-16} ${tx-15} ${ty-3}Q${tx-12} ${ty+7} ${tx+1} ${ty+3}Z`,2);
+  if(a.tail==='stub')s+=l(`M${tx} ${ty}L${tx-4} ${ty-3}`,4);
+  if(a.tail==='curl')s+=l(`M${tx} ${ty-1}q-6 -1 -5 -6q3 -3 4 1`,2.4);
+  return s}
+function fish(a){a=a||{};const x=a.x??12,w=a.w??40,y=a.y??32,h=a.h??10,X=x+w;
+  return p(`M${x} ${y}Q${x+w*.45} ${y-h*1.3} ${X} ${y}Q${x+w*.45} ${y+h*1.3} ${x} ${y}Z`,2.4)+p(`M${x+2} ${y}L${x-8} ${y-h*.8}L${x-5} ${y}L${x-8} ${y+h*.8}Z`,2.4)+kc(X-w*.16,y-h*.15,1.4)}
+const flame=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s||1})">${p('M0 -22Q10 -10 6 0Q4 8 0 8Q-6 8 -7 0Q-8 -6 -3 -10Q-3 -4 0 -4Q2 -12 0 -22Z',2)+kp('M0 -6q4 5 0 10q-4 -5 0 -10Z')}</g>`;
+const spruce=(x,y,h,w)=>p(`M${x} ${y-h}L${x-w*.55} ${y-h*.55}H${x-w*.2}L${x-w*.8} ${y-h*.22}H${x-w*.3}L${x-w} ${y}H${x+w}L${x+w*.3} ${y-h*.22}H${x+w*.8}L${x+w*.2} ${y-h*.55}H${x+w*.55}Z`,1.5);
+const G={};
+/* Metsola */
+G.orava=l('M8 48Q14 34 22 42T36 38T48 30',5.5)+e(51,26,6,4.2,-32)+l('M56 22l5 -5M56 22l6 1',1.8)+kc(52,25,1)+kl('M14 43l3 -4M24 41l3 -3M34 39l3 -4M43 34l3 -3',1.6);
+G.siili=e(38,36,12,7.5,-18)+c(24,30,5.5)+c(16,27,4.2)+`<g fill-opacity=".5">${e(31,18,5,11,22)+e(40,19,4.5,10,42)}</g>`+l('M48 41l8 4',2.6)+l('M13 24l-4 -6M17 23l0 -7',1.8)+kl('M33 30l-3 10M38 29l-3 12M43 30l-2 10',2.2)+kc(15,26.5,1);
+G.janis=beast({x:16,w:24,h:14,y:37,leg:10,ear:'long',tail:'stub',hr:5,sn:4,hx:45,hy:27,nw:8})+l('M21 44L15 53H24',3.6);
+G.muurahaiset=p('M6 54Q30 6 58 54Z',2.4)+kl('M20 44l4 -3M30 30l4 -2M38 42l4 2M26 50h5M44 50l3 -3M32 20l2 -3M34 38l-4 3',1.8)+kc(24,36,1.4)+kc(40,34,1.4)+kc(33,46,1.4)+kc(46,46,1.4)+kc(18,50,1.4)+l('M50 14l3 -2M54 20l4 0M46 8l1 -3',1.8);
+G.kettu=beast({x:20,w:24,h:11,y:38,leg:11,ear:'pt',tail:'bush',hr:5,sn:7,hx:49,hy:29,nw:6})+p('M8 12l2.5 5l-2.5 5l-2.5 -5Z',1)+p('M16 4l2 4l-2 4l-2 -4Z',1)+d(14,18,1.4)+d(4,26,1.2);
+G.pollo=e(32,36,15,18)+p('M19 24L17 8L28 18Z',1.5)+p('M45 24L47 8L36 18Z',1.5)+kc(25,29,6)+kc(39,29,6)+d(25,29,2.3)+d(39,29,2.3)+kp('M32 33l-3 5h6Z')+kl('M22 44q4 3 8 0M34 44q4 3 8 0M26 50q3 2 6 0M32 50q3 2 6 0',1.5)+l('M8 57H56',3);
+G.susi=beast({x:10,w:30,h:12,y:38,leg:12,ear:'pt',tail:'down',hx:46,hy:23,sn:8,hr:5.5,nw:7})+p('M10 6a8 8 0 1 0 8 10a6.500 6.500 0 0 1 -8 -10Z',1.2);
+G.majava=c(32,38,9.5)+c(32,25,5.5)+l('M25 33L12 24L8 34M23 38L8 39L5 49M25 44L14 51L12 59M39 33L52 24L56 34M41 38L56 39L59 49M39 44L50 51L52 59M28 21L20 12M36 21L44 12',2.6)+l('M32 3V19',1.6)+kc(30,24,1)+kc(34,24,1)+kp('M32 33l-3 5l3 5l3 -5Z');
+G.itikat=[[14,14,20],[34,10,-30],[50,18,10],[22,30,-10],[42,32,35],[12,46,25],[32,50,-25],[52,48,0]].map(([x,y,a])=>`<g transform="translate(${x} ${y}) rotate(${a})">${l('M-4 0H4',2.4)+l('M0 0l-3 -5M0 0l3 -5',1.2)+l('M4 0h3',1)}</g>`).join('');
+G.hirvi=beast({x:10,w:30,h:14,y:33,leg:16,hx:49,hy:21,hr:5.5,sn:8,tail:'stub',nw:8})+p('M46 16Q40 3 28 5L33 9L29 11L35 12L33 16Q41 12 46 16Z',2)+l('M52 27l-1 6',3.2)+e(34,27,7,4);
+G.ilves=beast({x:11,w:28,h:13,y:37,leg:13,ear:'pt',tail:'stub',hx:45,hy:25,sn:3,hr:7.500,nw:9,lw:4.600})+l('M41 13l-2 -5M46 13l2 -5',1.800)+p('M41 29l-4 6l7 -2ZM50 29l3 6l-6 -3Z',1)+kc(20,35,1.600)+kc(27,39,1.600)+kc(32,34,1.600)+kc(16,39,1.400)+kl('M50 26l5 -1M50 27.500l5 1',1);
+G.karhu=beast({x:8,w:36,h:21,y:33,leg:10,ear:'rd',tail:'none',hx:48,hy:31,hr:8,sn:6,nw:14,lw:6.5});
+G.honka=p('M26 58Q30 48 28 36H36Q34 48 38 58Z',2)+c(32,22,13)+c(19,28,9)+c(45,28,9)+c(25,13,8)+c(40,13,8)+kl('M32 38V24M32 30l-8 -7M32 27l8 -7',2.2)+l('M56 5l3 -3M58 11h4M52 3v-2',1.6)+p('M5 5a6 6 0 1 0 6 8a5 5 0 0 1 -6 -8Z',1);
+G.lepakko=p('M29 27Q17 13 4 20Q11 25 10 34Q17 29 20 39Q25 33 30 39Z',1.8)+p('M35 27Q47 13 60 20Q53 25 54 34Q47 29 44 39Q39 33 34 39Z',1.8)+e(32,33,4.5,8)+c(32,22,5)+p('M28 20l-1 -8l5 5ZM36 20l1 -8l-5 5Z',1.2)+kc(30,22,1)+kc(34,22,1)+l('M30 41v6M34 41v6',1.8);
+G.rotta=beast({x:18,w:24,h:13,y:41,leg:7,ear:'rd',tail:'none',hx:47,hy:38,hr:5.5,sn:7,nw:9})+l('M19 41Q4 46 7 30Q9 22 16 26',2.2)+l('M54 38l5 -2M54 40l5 1',1);
+G.karju=beast({x:9,w:36,h:19,y:35,leg:10,ear:'pt',tail:'curl',hx:49,hy:35,hr:7.5,sn:8,nw:14,lw:5.5})+l('M57 39q3 -2 2 -7',2.4)+l('M15 26l-1 -5M21 24l-1 -6M27 23v-6M33 23l1 -6M39 25l2 -5',2.6);
+G.ahma=beast({x:12,w:30,h:15,y:38,leg:9,ear:'rd',tail:'bush',hx:47,hy:34,hr:6.5,sn:5,nw:11,lw:5.5})+kl('M16 37Q28 30 40 36',2.6)+l('M12 55l-2 2M19 55l-1 3M40 55l-1 3M46 55l1 2',1.6);
+G.mato=l('M10 46Q18 26 30 38T52 28',9)+c(53,26,4.5)+kl('M16 38l5 3M23 33l4 5M32 37l2 -6M40 39l3 -5M46 35l4 -4',2)+kc(54,25,1.1)+l('M12 8V26M6 13H18',3.4)+p('M4 28Q12 22 20 28Z',1.2);
+G.mielikki=man({skirt:true,x:28,hy:16,arms:[[18,34],[42,28]]})+l('M22 16Q18 28 21 38M34 16Q38 26 36 34',2.6)+o(46,23,3.6,2.4)+l('M46 27V42M46 36h4M46 41h4',2.4)+p('M22 10q-4 -6 1 -8q3 4 -1 8ZM34 10q4 -6 -1 -8q-3 4 1 8ZM28 8q-3 -5 0 -8q3 3 0 8Z',1);
+G.tapio=man({x:30,hy:19,skirt:true,beard:true,arms:[[18,40],[46,32]]})+l('M26 14L20 4M23 9L16 8M34 14L40 4M37 9L44 8M20 4L18 1M40 4L42 1',2.6)+l('M47 16V57',3)+p('M47 16q-5 -6 0 -12q5 6 0 12Z',1);
+/* Ahtola */
+G.ahven=fish({x:14,w:40,y:36,h:11})+p('M24 26L26 14L30 25L33 13L37 25L40 15L43 28Z',1.5)+kl('M36 40l-5 6M44 30q-3 6 0 12',1.6)+p('M34 44l-3 8l8 -5Z',1.2);
+G.muikut=c(32,11,5.500)+l('M27 10Q19 18 21 31M37 10Q45 18 43 29',2.800)+p('M27 19H37L35 33H29Z',2)+l('M28 22L17 31M36 22L47 29',3)+l('M32 33Q35 45 26 51Q20 55 14 51',7.500)+p('M15 51L3 45L8 53L3 61Z',2)+kl('M29 38l7 1M28 44l7 3M23 49l4 5',1.600)+wv(60,1.800,22,3);
+G.saukko=beast({x:14,w:32,h:10,y:41,leg:7,ear:'rd',tail:'none',hx:51,hy:35,hr:5.2,sn:4,nw:8})+p('M17 41Q5 41 2 52Q11 50 18 45Z',2)+l('M55 37l5 -1M55 39l5 2',1);
+G.rapu=e(32,35,7.5,12)+p('M25 46L32 60L39 46Z',1.8)+l('M27 27L18 17M37 27L46 17',3.6)+p('M18 17l-7 -9l2 10l-8 -2l9 7Z',1.4)+p('M46 17l7 -9l-2 10l8 -2l-9 7Z',1.4)+l('M25 32H13M25 37L12 41M25 42L14 49M39 32H51M39 37L52 41M39 42L50 49',2.4)+l('M30 23L27 8M34 23L37 8',1.5)+kl('M26 40h12M27 45h10M29 51h6',1.5)+kc(29,27,1)+kc(35,27,1);
+G.lokki=p('M10 42Q12 30 30 30Q46 30 52 40Q42 47 24 47Q14 46 10 42Z',2)+l('M45 35Q50 27 47 20',6.5)+c(47,18,4.8)+p('M50 16L62 12L51 21Z',1.4)+kc(48,17,1)+kc(20,37,1.3)+kc(26,41,1.3)+kc(30,36,1.3)+kc(36,41,1.3)+kc(40,37,1.3)+wv(53,2.2)+l('M58 4q3 3 3 6M54 2q2 2 2 4',1.4);
+G.sammakko=e(32,43,18,11)+e(32,32,13,9)+c(23,24,5)+c(41,24,5)+kc(23,24,2.2)+kc(41,24,2.2)+kl('M21 34Q32 40 43 34',2)+l('M16 46L6 53L15 56M48 46L58 53L49 56',3.8)+kc(22,45,1.3)+kc(30,48,1.3)+kc(40,46,1.3)+kc(35,42,1.1);
+G.sorsa=p('M12 30Q14 18 30 19Q43 20 45 30Q37 38 22 37Q14 36 12 30Z',2)+l('M41 23Q45 16 43 11',6)+c(43,9,5)+p('M47 8l9 2l-9 3Z',1.3)+kc(44,8,1)+p('M12 28L4 20L15 24Z',1.3)+kl('M20 28q6 4 14 0',1.6)+l('M8 46Q32 62 56 46',3.4)+e(24,47,4.5,5.5)+e(34,49,4.5,5.5)+e(43,46,4,5);
+G.norppa=c(32,17,6.5)+p('M24 12L25 3L29 9L32 2L35 9L39 3L40 12Z',1.3)+l('M26 18Q16 30 20 42M38 18Q48 30 44 42',3.6)+p('M26 26Q32 23 38 26L41 42H23Z',2)+kc(30,17,.9)+kc(34,17,.9)+wv(46,3)+wv(54,3);
+G.joutsen=p('M8 42Q10 30 26 30Q40 30 44 42Q34 50 18 48Q10 46 8 42Z',2)+l('M40 37Q52 31 46 20Q42 12 49 9',5)+c(50,9,3.8)+p('M53 7.500l8 3.500l-8 2Z',1.2)+kc(51,8.500,.9)+p('M15 36Q19 19 34 23Q28 29 28 39Z',1.5)+kl('M19 34q3 -7 9 -9M23 36q2 -5 6 -7',1.4)+wv(54,2.2);
+G.hauki=p('M8 32Q24 21 44 26L61 31L44 37Q24 43 8 32Z',2)+p('M10 32L1 23L5 32L1 41Z',2)+p('M15 27L19 18L26 25Z',1.4)+p('M15 37L19 46L26 39Z',1.4)+p('M40 37l-4 7l7 -3Z',1.1)+kc(49,29.500,1.6)+kl('M46 33L61 31',1.3)+kc(22,31,1.2)+kc(28,29,1.2)+kc(30,34,1.2)+kc(36,31,1.2)+kc(24,35,1)+kp('M50 33l1.500 2.500l1.500 -2.800l1.500 2.500l1.500 -2.700Z');
+G.vonkale=p('M6 40Q10 22 32 22Q52 22 58 38Q50 50 30 50Q14 50 6 40Z',2)+p('M8 38Q1 30 3 18L10 25L15 17Q17 30 13 40Z',1.8)+kc(48,33,2.2)+kl('M38 42Q50 43 57 38',2.2)+kp('M42 42.500l2 3l2 -3l2 3l2 -3.500l2 3l2 -3.500Z')+l('M38 20Q38 10 31 8M38 20Q41 10 48 9M38 20V7',2)+kl('M14 44q8 3 18 3',1.4);
+G.saapas=p('M21 9L40 6L41 32Q52 36 58 44Q61 50 58 53H20L22 38Z',2)+p('M20 53h11v5H20Z',1.4)+l('M40 6q6 1 4 8',2.2)+kl('M21 17L41 13',2.4)+kl('M25 30q8 3 15 0M24 36q9 4 18 1',1.8)+kl('M20 49.500H59',2)+kl('M31 17V30',1.2)+kl('M45 41l8 4M48 38l7 4M44 45l7 3',1.3)+kp('M53 47l4 1l-1 3l-4 -1Z')+p('M50 59q-2 2 0 4q2 -2 0 -4Z',.6);
+G.vnakki=c(32,25,8)+kc(28.500,24,2)+kc(35.500,24,2)+kl('M28 30q4 2 8 0',1.5)+l('M25 24Q19 34 21 46M39 24Q45 34 43 46M32 33V46',3)+wv(37,3)+l('M11 31L8 15M8 15l-4 -4M8 15V9M8 15l4 -4M53 31L56 15M56 15l-4 -4M56 15V9M56 15l4 -4',2.4)+wv(52,2)+wv(58,1.6);
+G.lohi=rot(-28,fish({x:14,w:40,y:32,h:10})+p('M26 24L32 16L38 25Z',1.4)+p('M20 27l2 -4l3 5Z',1)+kl('M52 34q3 0 5 -3',1.4)+kl('M42 26q-3 6 0 12',1.5))+d(10,54,1.8)+d(18,58,1.4)+d(5,46,1.3)+l('M4 60q6 -3 12 0',1.6);
+G.aino=man({skirt:true,x:32,hy:13,g:52,arms:[[22,34],[42,34]]})+l('M27 12Q20 24 23 40M37 12Q44 24 41 40',2.8)+wv(48,2.6)+wv(56,2.6)+kl('M22 46q5 -3 10 0t10 0',1.6)+p('M52 26l6 -3l-2 4l2 4Z',.9)+d(49,27,2.3);
+G.vetehinen=c(32,23,10)+p('M23 27Q32 58 41 27Z',2)+l('M23 15l-5 -9M28 13l-2 -10M36 13l2 -10M41 15l5 -9',2.6)+kc(28,22,1.8)+kc(36,22,1.8)+kl('M24 18l6 2M40 18l-6 2',1.6)+kl('M28 34q2 8 4 14M36 34q-1 6 -2 10',1.4)+wv(42,3,2,1)+wv(42,3,46,1)+wv(50,2.4,2,1)+wv(50,2.4,46,1)+l('M12 36L10 26M52 36L54 26',3);
+G.avanto=e(32,40,28,15)+ke(32,40,16,7.500)+l('M22 40q5 -3 10 0t10 0',1.5)+kl('M8 36l8 2M52 32l-7 3M30 28l1 5M48 50l-6 -4M14 48l7 -3',1.5)+l('M52 6L45 30',3)+p('M45 30l-3 7l6 -5Z',1)+kc(14,30,1.3)+kc(20,27,1.3)+kc(26,25,1.3);
+G.paisumus=p('M18 38L32 24L46 38Z',2)+p('M38 28V20H42V32Z',1.2)+wv(42,3)+wv(50,3)+wv(58,3)+l('M10 4l-3 9M20 2l-3 9M30 4l-3 9M42 2l-3 9M52 4l-3 9M58 12l-2 7',1.8);
+/* Haltia */
+G.keiju=p('M6 44Q32 60 58 44Q52 53 32 53Q12 53 6 44Z',2)+c(28,17,4.800)+p('M28 22L21 44H35Z',2)+l('M28 27L41 23',2.8)+l('M40 6L45 50',2.6)+l('M24 15Q20 22 22 30',2.2)+wv(60,1.800);
+G.virvatuli=flame(32,30,1.05)+p('M19 44H45L42 58H22Z',2)+kl('M21 49H43',1.600)+d(24,42,2.600)+d(31,41,2.600)+d(38,42,2.600)+l('M12 22l-2 -4M52 22l2 -4M10 34h-4M54 34h4',1.600);
+G.tonttu=p('M20 24L33 2L44 24Z',2)+c(32,27,6.500)+p('M23 29Q32 54 41 29Z',2)+e(32,47,11,8)+l('M25 54L20 58M39 54L44 58',3.400)+kc(29.500,26,1)+kc(34.500,26,1)+p('M46 46H60Q59 55 53 55T46 46Z',1.400)+l('M50 42q-2 -3 0 -6M56 42q-2 -3 0 -6',1.400)+d(33,2.500,2.400);
+G.peikko=e(26,42,19,12)+c(41,20,9)+l('M46 28L52 44',6.500)+l('M12 46L3 55M20 52L14 59',7)+kc(38,19,1.300)+kc(44,19,1.300)+kl('M37 24q4 2 8 0',1.600)+kl('M36 16l4 1M46 16l-4 1',1.400)+l('M52 4h6l-6 6h6',1.800)+l('M44 2h4l-4 4h4',1.400);
+G.aarre=p('M16 14L44 9L52 32L32 46L12 34Z',2)+kl('M22 22L44 17M24 31L46 27M31 13L35 42M20 17l6 20M40 12l5 22',1.500)+kc(29,26,1.800)+kc(39,22,1.500)+c(46,52,4.500)+c(34,56,3.500)+c(22,52,3)+kl('M44 52h4M46 50v4',1.200);
+G.nakki=spruce(12,54,38,10)+spruce(52,54,44,11)+spruce(31,54,26,8)+fade(man({x:32,hy:14,hr:4,hip:28,g:38,sp:4,arms:[[26,24],[38,24]]}),.5)+fade(l('M2 30H24M40 26H62M6 42H58',2.400),.5);
+G.kummitus=man({x:40,hy:15})+fade(c(22,15,5.500)+l('M22 24V38M22 38L15 56M22 38L29 56M22 26L11 38M22 26L33 38',2.400),.55)+l('M8 8l3 -3M4 14h-3',1.400);
+G.noita=man({skirt:true,x:22,hy:17,arms:[[34,30],[30,36]]})+p('M14 20Q22 0 30 20Q22 15 14 20Z',1.500)+p('M27 17l5 2l-5 1.500Z',.8)+l('M34 30L44 38',2.600)+p('M36 40H60Q60 56 48 56T36 40Z',2)+l('M40 56l-3 4M56 56l3 4',2.600)+l('M44 34q-4 -6 2 -10q5 -4 0 -10M52 34q-3 -4 1 -8',2)+kl('M38 45H58',1.500);
+G.hiisi=p('M16 24Q32 8 48 24Q50 44 32 56Q14 44 16 24Z',2)+p('M18 22Q6 14 10 2Q16 12 26 15Z',1.500)+p('M46 22Q58 14 54 2Q48 12 38 15Z',1.500)+kp('M21 27l9 4l-8 3Z')+kp('M43 27l-9 4l8 3Z')+kp('M21 41Q32 52 43 41Q32 45 21 41Z')+`<path d="M25 42.500l2 4l2 -3.500M35 43l2 3.500l2 -4" stroke="none"/>`+kl('M30 36l2 3l2 -3',1.400);
+G.jatti=p('M24 6H40L42 19H22Z',1.600)+p('M15 22H49L51 42H13Z',1.600)+p('M17 45H29L28 58H16Z',1.600)+p('M35 45H47L48 58H36Z',1.600)+p('M4 24H11L12 40H3Z',1.400)+p('M53 24H60L61 40H52Z',1.400)+kc(28,12,1.500)+kc(36,12,1.500)+kl('M20 30l8 3l-3 6M40 25l4 6l-5 4M30 36l6 2',1.500);
+G.revontulet=l('M5 28Q15 4 26 20T46 12T60 8',3.800)+l('M4 40Q18 18 30 32T58 22',2.600)+l('M12 20v11M20 14v12M28 23v11M38 17v12M48 14v11M54 12v8',1.500)+p('M2 60L18 46L27 52L42 42L62 60Z',2)+d(8,8,1.200)+d(40,4,1)+d(56,34,1);
+G.maahinen=l('M3 24H61',3.800)+l('M10 24l-2 -6M18 24l1 -7M46 24l-1 -7M54 24l2 -6M30 24v-5',2)+l('M13 26Q13 58 32 58Q51 58 51 26',2.400)+man({x:32,hy:36,hr:5,hip:47,g:54,sp:4,arms:[[24,46],[40,46]]})+kc(30,35.500,.9)+kc(34,35.500,.9)+l('M20 26q2 6 -1 10M44 26q-2 6 1 10',1.500);
+G.para=c(32,29,13.500)+kl('M21 23Q32 33 43 23M20 32Q32 42 44 32M26 18Q30 30 26 41M38 18Q34 30 38 41',1.600)+l('M24 40L17 58M32 43V60M40 40L47 58',2.800)+l('M44 21Q55 15 52 6',1.800)+kc(28,26,1.500)+kc(36,26,1.500)+p('M12 56h8v3H12Z',.8);
+G.surma=beast({x:8,w:28,h:13,y:38,leg:12,ear:'pt',tail:'down',hx:44,hy:25,hr:6.500,sn:9,nw:8})+p('M48 29L60 35L48 32Z',1.200)+kp('M51 26l1.500 3l1.500 -2.500l1.500 3l1.500 -2Z')+kl('M38 31l6 -3',2.600)+l('M61 4V58M56 8h8M56 54h8',2.600);
+G.kissa=p('M21 56Q16 38 25 29L24 16L31 23H35L42 16L41 29Q50 38 45 56Z',2)+l('M45 51Q60 50 55 35',3.800)+kp('M26 30q4 -3 6 1q-3 2 -6 -1Z')+kp('M40 30q-4 -3 -6 1q3 2 6 -1Z')+kp('M33 35l-1.500 2h3Z')+kl('M22 36l-7 -2M22 38l-7 1M44 36l7 -2M44 38l7 1',1)+kl('M33 44v8',1.400);
+G.tuoni=p('M16 58Q12 24 32 6Q52 24 48 58Z',2)+ke(32,27,9,11)+d(32,25,6.500)+`<path d="M27.500 29h9v6h-9Z" stroke="none"/>`+kc(29.500,24.500,1.700)+kc(34.500,24.500,1.700)+kl('M30 31v4M32 31v4M34 31v4',1)+l('M56 8V58',3)+l('M56 14l-5 -8M56 14l5 -8M56 14v-9',2.200);
+G.loviatar=man({skirt:true,x:22,hy:16,arms:[[12,36],[36,30]]})+kl('M16 15.500H28',2.400)+l('M36 10V56',2.800)+l('M17 14Q12 24 14 34',2.200)+[0,1,2].map(i=>[0,1,2].map(j=>d(45+j*7,16+i*9+(j%2)*3,2.400)).join('')).join('');
+G.pakkanen=man({x:30,hy:18,beard:true,arms:[[14,36],[46,36]]})+l('M30 10V2M24 12L19 5M36 12L41 5M21 16L14 13M39 16L46 13',2.400)+l('M12 37v7M16 37v10M44 37v10M48 37v7',2.400)+l('M38 20q9 -3 13 3q3 5 -3 8',2)+d(56,10,1.400)+d(52,4,1.200)+d(8,22,1.200);
+/* Kalevan kansa */
+G.hiiri=man({x:28,hy:17,arms:[[18,36],[44,30]]})+p('M11 15Q28 4 45 15Q28 10 11 15Z',1.800)+p('M21 13Q28 0 35 13Z',1.800)+l('M14 18v3M42 18v3M20 20v2',1.500)+l('M45 12V58',2.800)+l('M45 46Q52 42 47 36Q42 31 49 25',2.200)+d(50,23.500,2);
+G.sukat=man({skirt:true,x:24,hy:16,arms:[[38,24],[34,36]]})+p('M17 18Q24 3 31 18Q24 13 17 18Z',1.500)+l('M51 6L30 56',2.800)+l('M44 4L59 10',2.800)+l('M46 5l-2.500 6M50.500 6.800l-2.500 6M55 8.500l-2.500 6',2)+wv(60,1.800);
+G.grilli=man({skirt:true,x:20,hy:16,arms:[[32,30],[30,36]]})+p('M13 18Q20 3 27 18Q20 13 13 18Z',1.500)+l('M32 30L46 26',2.600)+p('M36 38H60L58 58H38Z',2)+kl('M37 44H59M38 52H58',1.600)+c(42,34,3.400)+c(49,32,4)+c(55,34.500,3.200)+d(46,24,2.600);
+G.pannu=p('M10 20Q12 44 38 51Q52 54 59 47Q45 46 33 36Q25 28 25 18Z',2)+ke(17.500,19,6.500,3)+c(13,13,3.600)+c(19,10,4.200)+c(25,13.500,3.400)+kl('M23 33l9 -7M34 44l7 -8',2)+l('M9 26v4M5 22v3',1.600)+l('M46 56l4 3',1.600);
+G.sieni=man({skirt:true,x:24,hy:16,arms:[[38,28],[36,36]]})+p('M17 18Q24 3 31 18Q24 13 17 18Z',1.500)+c(47,30,9)+kc(47,30,2.600)+kp('M50 23l5 2l-1 5l-5 1l-2 -4Z')+l('M22 40v6M19 46h6',1.500);
+G.loyly=man({x:22,hy:15,arms:[[38,24],[30,27]]})+l('M42 6Q56 25 42 44',3.200)+l('M42 6L31 25L42 44',1.300)+l('M30 25H59',2.200)+p('M61 25l-7 -3.500v7Z',.8)+l('M24 9Q30 2 34 5',2);
+G.kalamies=man({x:18,hy:15,beard:true,arms:[[30,29],[30,36]]})+l('M30 30L60 18M30 36L60 50M60 18V50',2)+l('M40 26V42M50 22V46M36 33H60M44 28L60 34M44 40L60 34',1.100)+d(60,18,2.400)+d(60,50,2.400)+d(45,24,1.800)+wv(60,1.800);
+G.kesavieras=man({x:13,hy:22,hr:4.500,hip:42,g:56,sp:5,arms:[[5,18],[21,32]]})+man({x:32,hy:17,hr:5,hip:40,g:56,sp:5.500,arms:[[21,7],[43,7]]})+man({x:51,hy:22,hr:4.500,hip:42,g:56,sp:5,arms:[[43,32],[59,18]]})+p('M17 5q4 5 -2 8q2 -4 2 -8ZM47 5q-4 5 2 8q-2 -4 -2 -8Z',1.200)+p('M2 13q3 4 7 1q-4 1 -7 -1ZM62 13q-3 4 -7 1q4 1 7 -1Z',1.200);
+G.kirves=man({x:32,hy:16,arms:[[45,18],[20,34]]})+p('M25 15Q32 3 39 15Z',1.600)+l('M45 18L52 3',2.800)+p('M49 3Q60 2 61 14Q55 9 48 10Z',1.400)+c(15,37,9)+kc(15,37,2.800)+kl('M9 31l12 12M21 31L9 43',1.200);
+G.letut=p('M19 27Q32 18 45 27L41 49Q32 58 23 49Z',2)+l('M19 27Q4 23 5 5M45 27Q60 23 59 5',5)+kc(26,33,1.800)+kc(38,33,1.800)+kc(29,48,1.300)+kc(35,48,1.300)+kl('M24 43q8 3 16 0',1.500)+l('M24 9q4 -5 8 0q4 -5 8 0',2);
+G.kokko=flame(30,46,1.25)+p('M46 4l2 5l5 2l-5 2l-2 5l-2 -5l-5 -2l5 -2Z',.8)+l('M43 16L36 26',1.600)+l('M12 58H50M16 54l6 4M44 54l-6 4',2.800)+d(54,22,1.200)+d(12,24,1.200)+d(50,34,1);
+G.psauna=p('M8 34H44Q54 34 60 29V39H44Q40 44 40 49H46V56H16V49H22Q22 42 14 39H8Z',2)+l('M27 8L43 24',3.200)+p('M18 6L29 1L33 10L22 15Z',1.400)+l('M50 16l4 -5M55 22h5M46 10v-5',1.800)+d(56,8,1.200);
+G.annikki=man({skirt:true,x:26,hy:16,arms:[[34,13],[16,36]]})+l('M20 16Q16 26 18 36',2.400)+l('M42 8q6 6 0 13M49 3q10 11 0 23',2.200)+l('M6 59H58M12 59v3M52 59v3',2.800);
+G.tiera=man({x:28,hy:16,beard:true,g:52,arms:[[43,28],[16,34]]})+p('M21 14Q28 2 35 14Z',1.600)+l('M45 4V50',2.400)+p('M45 2l-3 8h6Z',.8)+l('M6 56H52Q58 56 60 50',3)+l('M16 34V50',2);
+G.marjatta=man({skirt:true,x:30,hy:15,arms:[[23,30,34,35],[38,28,38,34]]})+p('M23 17Q30 2 37 17Q30 12 23 17Z',1.500)+e(35,33,5.500,3.600)+c(41,29.500,2.800)+l('M11 46Q12 30 19 24',1.800)+d(10,47,2.800)+d(15,39,2.800)+d(9,36,2.800)+d(16,30,2.400);
+G.tietaja=man({x:24,hy:18,beard:true,arms:[[38,30],[36,40]]})+l('M20 13l-4 -8M24 12V2M28 13l4 -8',2.200)+e(47,29,9,11)+kl('M47 20V38M39 29H55',1.300)+kc(43,24,1.300)+kc(51,34,1.300)+kl('M49 23l3 2M42 33l3 2',1.200)+l('M36 40L43 45M41 42l4 4',2.600);
+G.rumpu=p('M12 24H52V46H12Z',2)+e(32,24,20,6.500)+e(32,46,20,5)+ke(32,24,16,4)+kl('M13 28l6.500 16l6.500 -16l6.500 16l6.500 -16l6.500 16l5 -16',1.600)+l('M17 3L28 19M47 3L36 19',3)+c(16,3,2.600)+c(48,3,2.600)+l('M16 50l-4 9M48 50l4 9',2.800);
+G.neito=l('M3 48Q32 4 61 48',3.800)+l('M11 52Q32 18 53 52',2.200)+c(32,11,4.400)+p('M32 16L24 30H40Z',1.500)+l('M28 9Q24 16 26 22',1.800)+l('M32 20L40 24',2)+l('M40 24L43 42',1.200)+d(43,44,2.400)+d(10,10,1.200)+d(54,12,1.200)+d(48,4,1);
+/* Tarukortit */
+G.otso=man({x:30,hy:17,arms:[[43,17],[18,36]],sp:9})+l('M43 17L56 1',3.400)+l('M40 11L48 17',2.600)+p('M30 25L14 50L28 42Z',1.500)+l('M26 12Q30 6 35 10',2);
+G.sampo=p('M14 42H50L55 58H9Z',2)+c(32,31,13)+p('M15 21Q32 2 49 21Z',2)+kc(32,31,4.500)+kl('M32 19V26M32 36V43M20 31H27M37 31H44M23.500 22.500l5 5M35.500 34.500l5 5M40.500 22.500l-5 5M28.500 34.500l-5 5',1.500)+kc(25,15,1.300)+kc(32,11,1.300)+kc(39,15,1.300)+l('M46 31H58V22',3)+c(58,20,2.600)+d(6,50,2)+d(58,48,2)+d(4,58,1.500);
+G.vaino=p('M16 12Q25 -4 34 12Z',1.800)+c(25,15,6)+p('M18 18Q25 46 32 18Z',2)+p('M15 26Q25 21 35 26L41 57H10Z',2)+p('M31 37L60 30L58 45L33 47Z',1.800)+kl('M35 40L57 34M35 43L57 38M35 45.500L57 42',1.100)+l('M30 30L44 36',3)+kc(23,14,.9)+kc(27,14,.9)+d(52,22,1.400)+d(58,16,1.200)+l('M52 22v-7',1);
+G.ahti=man({x:28,hy:19,beard:true,hip:40,arms:[[16,38],[44,28]]})+p('M21 14L22 6L25 11L28 4L31 11L34 6L35 14Z',1.200)+l('M46 4V56',2.800)+l('M39 4V13Q46 19 53 13V4',2.400)+wv(48,3)+wv(56,3)+kl('M18 44q5 -3 10 0t10 0',1.800);
+G.louhi=e(32,35,7.500,11.500)+c(32,20,5.800)+p('M36 19l8 2.500l-8 3Z',1)+p('M26 28Q10 12 1 21L8 24L3 30L11 31L7 38L16 37Q20 41 26 39Z',1.400)+p('M38 28Q54 12 63 21L56 24L61 30L53 31L57 38L48 37Q44 41 38 39Z',1.400)+p('M25 45L32 61L39 45Z',1.400)+kc(31,19,1.100)+l('M27 47l-4 5M37 47l4 5',2)+l('M29 15l-2 -6M32 14v-7M35 15l2 -6',1.600);
+G.pukki=man({x:30,hy:16,sp:10,arms:[[45,14],[18,30]]})+p('M44 14q7 -2 9 -10q3 9 -6 13Z',1.200)+l('M28 38L10 54',2.600)+l('M24 37l8 3',2.200)+p('M23 14Q30 3 37 14Z',1.500)+l('M35 9Q42 0 47 3',1.800);
+G.vipunen=l('M1 44H63',3.200)+p('M11 44Q11 17 32 17Q53 17 53 44Z',2)+kl('M20 31q4 -3 8 0M36 31q4 -3 8 0',1.800)+ke(32,39,7,3.800)+kl('M30 34l2 2l2 -2',1.300)+l('M22 19V5M22 11l-5 -4M22 8l5 -4',2)+spruce(42,20,15,5)+l('M18 47q2 8 -2 13M32 47v14M46 47q-2 8 2 13M25 47q0 5 2 9M39 47q0 5 -2 9',2.200);
+G.ruuna=beast({x:10,w:30,h:13,y:36,leg:15,ear:'pt',tail:'none',hx:48,hy:18,hr:5.500,sn:9,nw:8})+p('M39 31L34 22L40 24L38 16L44 19L45 12L48 15',1.200)+p('M12 34Q0 32 3 50Q7 42 8 54Q14 44 13 37Z',1.500)+p('M61 18q4 3 1 7q0 -4 -4 -4Z',.8)+p('M58 24q3 4 -1 6q1 -3 -2 -4Z',.8);
+G.turso=p('M19 36Q19 12 32 12Q45 12 45 36Z',2)+l('M24 17L17 3M40 17L47 3',3.400)+kp('M24 24l7 3l-6 3Z')+kp('M40 24l-7 3l6 3Z')+kp('M26 34h12l-2 4l-2 -3l-2 3l-2 -3l-2 3Z')+l('M19 40Q6 38 5 24M45 40Q58 38 59 24M24 44Q16 58 5 54M40 44Q48 58 59 54M32 42V60',3.800)+kl('M8 30l2 -1M56 30l-2 -1M10 53l1 -2M54 53l-1 -2',1.300);
+G.ukko=p('M6 28Q6 18 17 18Q21 7 32 9Q44 5 48 16Q60 16 58 28Z',2)+p('M23 28Q32 48 41 28Z',2)+kc(27,20,1.600)+kc(37,20,1.600)+kl('M23 16l6 2M41 16l-6 2',1.800)+kl('M28 25q4 2 8 0',1.400)+p('M48 31L39 46H45L38 61L56 42H49L54 31Z',1)+l('M10 34l-2 6M17 34l-2 8',1.800);
+G.ilmarinen=man({x:22,hy:17,beard:true,arms:[[35,12],[33,36]]})+l('M35 12L45 5',2.800)+p('M41 1L52 5L49 12L38 8Z',1.200)+p('M36 41H56Q61 41 63 38V45H55Q53 48 53 51H57V57H39V51H43Q43 47 38 45H36Z',1.500)+l('M56 22l4 -4M60 28h3M52 18v-5',1.600)+p('M15 15Q22 4 29 15Z',1.400);
+G.ilmatar=c(13,26,5.500)+l('M9 24Q1 18 3 7M12 21Q9 11 16 5M8 28Q0 30 1 38',2.600)+l('M19 28Q30 32 40 26',6.500)+e(29,27,6.500,5.500)+l('M40 26L48 14L57 28',4.800)+l('M20 30L28 40',3)+e(48,10,5,2.600)+d(48,7,2.400)+wv(44,2.800)+wv(52,2.800)+wv(60,2);
+G.rautakoura=man({x:22,hy:17,arms:[[10,38],[36,24]]})+p('M14 20Q22 0 30 20Q22 15 14 20Z',1.500)+c(40,22,4.200)+l('M42 19Q52 10 58 15M44 22Q56 20 60 27M42 25Q52 30 55 38',2.800)+l('M32 44H62M32 52H62M36 40V60M44 40V60M52 40V60M60 40V60',1.300)+o(30,38,2.400,1.500)+o(27,42,2.400,1.500);
+/* Apukortit */
+G.pato=l('M32 5V59M5 32H59M13 13L51 51M51 13L13 51',1.600)+l('M32 22L39 25L42 32L39 39L32 42L25 39L22 32L25 25ZM32 13L45.500 18.500L51 32L45.500 45.500L32 51L18.500 45.500L13 32L18.500 18.500Z',1.600)+d(40,22,3)+l('M40 22l3 -3M40 22l4 0M40 22l-1 -4M40 22l2 4',1);
+G.poikanen=e(32,28,14,18)+kc(26,20,1.500)+kc(37,24,1.800)+kc(29,32,1.500)+kc(38,36,1.300)+kc(24,28,1.100)+kl('M32 10l-3 5l5 3l-4 4',1.500)+l('M8 50Q32 64 56 50M12 52l-6 -3M52 52l6 -3M20 56l-4 4M44 56l4 4',2.800);
+G.makkara=p('M17 24H43L41 57H19Z',2)+kl('M18 32H42M19 48H41',1.800)+kl('M26 26V56M34 26V56',1)+l('M43 30Q57 30 55 41Q54 50 42 50',3.800)+c(22,19,4.800)+c(30,16,5.800)+c(38,19,4.800)+p('M16 26q-2 5 0 8q2 -3 0 -8Z',.6);
+G.karpassieni=c(32,32,19)+kc(32,32,5.500)+kp('M41 20l8 3l-1 8l-8 2l-4 -7Z')+kl('M16 26l6 3M20 44l5 -4M40 46l3 -5M30 14l1 5',1.500)+kc(24,22,1.100)+kc(26,38,1.100)+kc(42,40,1.100);
+G.pilvi=p('M6 30Q6 19 17 19Q21 8 32 10Q44 6 48 17Q60 17 58 30Z',2)+p('M34 32L24 47H31L25 62L44 43H36L42 32Z',1)+l('M12 36l-3 8M18 36l-3 10M50 36l-3 9M56 36l-2 6',2)+kc(24,22,1.300)+kc(34,22,1.300)+kl('M22 18l5 2M36 18l-5 2',1.500);
+G.ikijaa=l('M32 5V59M8.500 18.500L55.500 45.500M8.500 45.500L55.500 18.500',3.200)+l('M32 14l-5 -5M32 14l5 -5M32 50l-5 5M32 50l5 5M16.500 23l-7 1M16.500 23l-2 -7M47.500 41l7 -1M47.500 41l2 7M16.500 41l-7 -1M16.500 41l-2 7M47.500 23l7 1M47.500 23l2 -7',2.400)+c(32,32,4);
+G.vartio=l('M9 5L55 59M55 5L9 59',2.600)+p('M9 5l-2 -4l6 1ZM55 5l2 -4l-6 1Z',1.200)+c(32,32,16)+kc(32,32,4.500)+`<circle cx="32" cy="32" r="11" fill="none" stroke="${K}" stroke-width="1.500"/>`+kc(32,20.500,1.200)+kc(32,43.500,1.200)+kc(20.500,32,1.200)+kc(43.500,32,1.200);
+G.kultaneito=man({skirt:true,x:32,hy:15,g:52,arms:[[24,38],[40,38]]})+p('M19 52H45V58H19Z',1.500)+l('M27 14Q22 24 24 34M37 14Q42 24 40 34',2.400)+l('M32 6V1M23 9L19 5M41 9L45 5M19 16H14M45 16H50',1.800)+kl('M26 38H38M28 30H36',1.400);
+G.poika=man({x:32,hy:28,hr:8,hip:46,g:58,sp:5,arms:[[21,46],[43,46]]})+p('M24 20L25 10L29 16L32 8L35 16L39 10L40 20Z',1.200)+kc(29,27.500,1.100)+kc(35,27.500,1.100)+kl('M29 32q3 2 6 0',1.200);
+/* Vastustajat, joilla ei ole omaa korttia */
+G.syojatar=man({skirt:true,x:22,hy:18,arms:[[12,38],[32,36]]})+l('M16 16Q10 8 14 2M22 12Q22 6 26 2M28 16Q34 8 30 2',2.200)+l('M27 20Q36 18 38 26T48 30T56 22',3.400)+e(58,20,3.600,2.600,-30)+l('M61 17l3 -3M61 17l3 1',1)+l('M36 44Q42 40 46 46T56 44',2.800)+d(58,43,2.200)+d(8,52,1.500)+d(4,46,1.200);
+G.piika=man({skirt:true,x:24,hy:16,arms:[[38,26],[36,36]]})+p('M17 18Q24 3 31 18Q24 13 17 18Z',1.500)+l('M46 6L34 44',2.800)+p('M34 44L26 58H44L40 44Z',1.500)+kl('M31 48l-2 8M35 47v10M39 48l2 8',1.200);
+G.isanta=l('M32 22V40',6)+l('M32 40L24 58M32 40L40 58',4)+l('M32 24L18 30L14 40M32 24L46 34',3.600)+c(13,45,6.500)+kc(11,44,1.100)+kc(15,44,1.100)+kl('M10 48q3 2 6 0',1.200)+p('M27 22H37L36 17H28Z',1)+l('M30 15q-2 -3 0 -6M34 15q2 -3 0 -6',1.400)+l('M46 34L56 20',2.800)+p('M52 16Q62 14 62 26Q57 22 52 22Z',1.200);
+G.kuu=c(32,32,15)+kc(37,28,13)+l('M32 6V1M32 58v5M6 32H1M58 32h5M13.500 13.500l-3.500 -3.500M50.500 50.500l3.500 3.500M13.500 50.500l-3.500 3.500M50.500 13.500l3.500 -3.500',2.200)+d(44,22,1.400)+d(48,34,1.100);
+/* Paikat */
+G.l_sauna=p('M8 30L32 12L56 30Z',2)+p('M12 32H52V56H12Z',2)+kl('M12 40H52M12 48H52',1.600)+kp('M27 42h10v14H27Z')+l('M42 12q-3 -4 1 -7q3 -3 0 -6',2);
+G.l_suo=c(32,24,13)+p('M24 34H40V44H24Z',1.500)+kc(27,23,3.600)+kc(37,23,3.600)+kp('M32 28l-2 4h4Z')+kl('M28 37v7M32 37v7M36 37v7',1.300)+l('M10 52L54 60M54 52L10 60',4)+c(9,51,2.600)+c(55,51,2.600)+c(9,61,2.600)+c(55,61,2.600);
+G.l_laituri=wv(18,4)+wv(32,4)+wv(46,4)+p('M18 6L28 2L26 10Z',.8)+l('M4 58H60',2);
+G.l_kuusikko=spruce(14,56,40,11)+spruce(34,56,52,13)+spruce(52,56,36,10);
+G.l_nuotio=p('M6 32L32 10L58 32Z',2)+p('M12 34H52V58H12Z',2)+kp('M26 42h12v16H26Z')+kl('M12 42H24M40 42H52M12 50H24M40 50H52',1.500)+l('M32 10L26 2M32 10L38 2',2.400);
+G.l_kirnu=l('M32 32Q32 26 38 26Q46 26 46 34Q46 44 34 44Q20 44 20 30Q20 14 36 14Q56 14 56 34Q56 56 32 56Q8 56 8 32',4)+d(32,32,3);
+G.l_mustikka=p('M29 58Q31 46 30 36H34Q33 46 35 58Z',1.800)+c(32,22,14)+c(20,28,8)+c(44,28,8)+kl('M32 36V22M32 28l-7 -6M32 26l7 -6',2)+l('M10 46v8M7 49h6M54 46v8M51 49h6',1.800)+p('M6 58H20M44 58H58',1.500);
+G.l_pitkos=p('M4 38Q32 56 60 38Q54 50 32 50Q10 50 4 38Z',2)+l('M32 6V42',2.800)+p('M34 8L52 22H34Z',1.500)+wv(58,2.200);
+G.l_pesa=p('M10 58V22Q10 6 32 6Q54 6 54 22V58Z',2)+kp('M18 58V24Q18 14 32 14Q46 14 46 24V58Z')+l('M25 16V58M32 14V58M39 16V58M18 30H46M18 44H46',2.200);
+G.l_hilla=p('M8 30H56V56H8Z',2)+p('M8 30Q8 14 32 14Q56 14 56 30Z',2)+kl('M8 30H56M20 16V56M44 16V56',1.800)+kc(32,38,3.400)+kl('M32 38v6',2)+d(14,8,2.400)+d(50,6,2)+d(58,12,1.600);
+G.l_kallio=p('M4 56L10 26L24 10L44 8L58 24L60 56Z',2)+`<g stroke="${K}" fill="${K}" stroke-width="1.800">${`<path d="M22 38h14M24 38v9M34 38v9M36 38l5 -6M41 32l-3 -5M41 32l4 -4" fill="none"/>`+`<circle cx="18" cy="24" r="2.200" stroke="none"/><path d="M46 44v8M43 47h6M46 42a2 2 0 1 0 .1 0" fill="none"/>`}</g>`;
+G.l_torni=p('M10 34L32 14L54 34Z',2)+p('M14 36H50V58H14Z',2)+kp('M28 44h8v14h-8Z')+`<circle cx="42" cy="46" r="4" fill="${K}" stroke="none"/>`+l('M42 14q-3 -4 1 -7',1.800)+p('M14 6l1.500 3.500l3.500 1.500l-3.500 1.500l-1.500 3.500l-1.500 -3.500l-3.500 -1.500l3.500 -1.500Z',.6)+d(54,8,1.400);
+G.unk=o(32,32,20,3)+l('M26 26q0 -7 6 -7q7 0 7 6q0 5 -7 8v4',3.400)+d(32,45,2.400);
+return k=>`<svg class="gl" viewBox="0 0 64 64" aria-hidden="true"><g fill="currentColor" stroke="currentColor" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round">${G[k]||G.unk}</g></svg>`})();
+
+for(const k in C)C[k].e=GLY(k);for(const k in LOC)LOC[k].e=GLY('l_'+k);
 
 /* ---------- pelin rakenne ---------- */
 const START=['orava','ahven','siili','saukko','grilli','sorsa','susi','loyly','hirvi','joutsen','karhu','honka'];
@@ -514,10 +706,29 @@ const STG=[
  ['Louhen Kokko','🦅','Emäntä lähettää terveisiä. Ne ovat kynnet.','X'],
  ['Kullervo','⚔️','Minulla ei ole mitään menetettävää. Sinulla on. Vielä.','K2'],
  ['Louhi, Pohjolan Emäntä','🌑','Aurinko ja kuu ovat vuoressa yhdeksän lukon takana. Avain on taskussani. Tule hakemaan.','F',ICE,ICER]];
-function stg(n){if(n<=28){const a=STG[n-1];return{n:a[0],e:a[1],q:a[2],arch:a[3],tok:a[4],rule:a[5],boss:n%7===0}}
+const SG=['loyly','janis','kalamies','grilli','majava','joutsen','vartio','hiiri','muikut','kesavieras','tonttu','sieni','kummitus','syojatar','piika','hirvi','peikko','hiisi','noita','turso','isanta','karhu','vonkale','kettu','jatti','louhi','otso','kuu'];
+/* Maailman enne: jokainen uusi maailma saa satunnaisen säännön, joka koskee molempia pelaajia */
+const OMEN={
+ tulva:{n:'Tulvan vuosi',x:'Ahtola-kortit +1 voimaa.',f:'Vesi nousi kynnykselle ja jäi kylään.',t:'V'},
+ riista:{n:'Riistan vuosi',x:'Metsola-kortit +1 voimaa.',f:'Metsä on täynnä riistaa. Osa siitä on nälkäistä.',t:'M'},
+ haltiat:{n:'Haltiain vuosi',x:'Haltia-kortit +1 voimaa.',f:'Maitokuppi tyhjeni yöllä. Hyvä merkki. Kai.',t:'T'},
+ kansa:{n:'Kansan vuosi',x:'Kalevan kansan kortit +1 voimaa.',f:'Sato oli hyvä. Naapurin sato oli parempi, ja hän kertoo sen.',t:'K'},
+ kaamos:{n:'Kaamos',x:'Peli kestää vain 5 vuoroa.',f:'Päivä on lyhyt. Niin on pinnakin.',T:5},
+ yoton:{n:'Yötön yö',x:'Peli kestää 7 vuoroa.',f:'Kukaan ei nuku. Kaikki ehtivät riidellä pidempään.',T:7},
+ ahdas:{n:'Ahtaat ajat',x:'Joka paikkaan mahtuu vain 3 korttia puolelleen.',f:'Tupa on täynnä, ja anoppi tuli silti.',cap:3},
+ vakeva:{n:'Väkevä vuosi',x:'Molemmat saavat joka vuoro +1 mahdin.',f:'Sima onnistui. Tappelut myös.',en:1},
+ runsas:{n:'Runsauden vuosi',x:'Molemmat aloittavat yhdellä lisäkortilla.',f:'Aitta on täynnä. Hiiret kiittävät.',h:1},
+ pienet:{n:'Pienten vuosi',x:'1–2 mahdin kortit +1 voimaa.',f:'Pienikin puree, kun niitä on tarpeeksi.',lo:1},
+ jatit:{n:'Jättien vuosi',x:'5–6 mahdin kortit +2 voimaa.',f:'Maa tärisee. Se ei ole ukkonen.',hi:1},
+ hopea:{n:'Hopeasuoni',x:'Voitoista saa 30 % enemmän hopeaa.',f:'Joku löysi suonen. Kohta kaikki väittävät löytäneensä sen.',silver:1.3}};
+const om=()=>OMEN[S.omen]||null;
+const silverMul=()=>(1+.1*S.rings)*((om()&&om().silver)||1);
+const pickOmen=()=>{const k=Object.keys(OMEN).filter(i=>i!==S.omen);return k[rnd(k.length)]};
+const omenLine=()=>om()?`<p class="rule">Tämän maailman enne: <b>${om().n}</b>. ${om().x}</p>`:'';
+function stg(n){if(n<=28){const a=STG[n-1];return{n:a[0],e:GLY(SG[n-1]),q:a[2],arch:a[3],tok:a[4],rule:a[5],boss:n%7===0}}
   const boss=n%7===0,k=['V2','M2','K2','T2','X','F','V','M','K','T'][n%10];
-  return boss?{n:'Ikiyön Valtias',e:'🌑',q:'Luulitko, että aamu tulee?',arch:'F',tok:ICE,rule:ICER,boss}
-   :{n:'Ikiyön Varjo '+(n-28),e:'👻',q:'Aurinko ei nouse. Totuttele.',arch:k,boss}}
+  return boss?{n:'Ikiyön Valtias',e:GLY('kuu'),q:'Luulitko, että aamu tulee?',arch:'F',tok:ICE,rule:ICER,boss}
+   :{n:'Ikiyön Varjo '+(n-28),e:GLY('kummitus'),q:'Aurinko ei nouse. Totuttele.',arch:k,boss}}
 const EASY=['sauna','laituri','kuusikko','nuotio','mustikka','suo'];
 const E=s=>s<3?-1:Math.floor((s-1)/5), rew=s=>30+6*s;
 const upC=l=>Math.round(40*Math.pow(1.9,l-1)/10)*10;
@@ -525,13 +736,24 @@ const upC=l=>Math.round(40*Math.pow(1.9,l-1)/10)*10;
 /* ---------- tallennus ---------- */
 const SAVE='korpikortit.v1';
 let S,V={tab:'home',sel:0},B=null,MLOCK=false,PK=null;
-const fresh=()=>({v:1,cones:0,stage:1,owned:Object.fromEntries(START.map(i=>[i,1])),deck:START.slice(),rings:0,legends:{},runs:0,best:0,wins:0,losses:0,log:[],chests:0,tut:0,mute:0,nomus:0,sort:'c',intro:0,noask:0,offer:null,pick:null});
+const fresh=()=>({v:1,cones:0,stage:1,owned:Object.fromEntries(START.map(i=>[i,1])),deck:START.slice(),rings:0,legends:{},runs:0,best:0,wins:0,losses:0,log:[],chests:0,tut:0,mute:0,nomus:0,sort:'c',intro:0,noask:0,offer:null,pick:null,picks:0,omen:null});
 function load(){try{const j=JSON.parse(localStorage.getItem(SAVE));if(j&&j.v===1)return Object.assign(fresh(),j)}catch(e){}return fresh()}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify(S))}catch(e){}}
 const lvl=id=>S.owned[id]||S.legends[id]||0;
-const ringB=()=>Math.floor(S.rings/3);
+const ringB=()=>Math.floor(S.rings/4);
 const bo=id=>Math.max(0,lvl(id)-1)+ringB();
-const ringGain=()=>Math.floor((S.stage-1)/7);
+/* Pimeyden palkinto kasvaa kiihtyvästi: valtiaat antavat 1, +2, +3, +4 rengasta, Ikiyön valtiaat +5.
+   Tarukortteja saa yhden jokaisesta valtiaasta ensimmäisen jälkeen; aivan ensimmäinen pimeys antaa yhden jo ensimmäisestä. */
+const bossN=()=>Math.floor((S.stage-1)/7);
+const ringsFor=b=>b<=4?b*(b+1)/2:10+5*(b-4);
+const ringGain=()=>ringsFor(bossN());
+const picksFor=b=>Math.max(b-1,b>0&&!S.runs?1:0);
+/* Oikopolku: rivin valtiaan voi haastaa suoraan, jos sen on kaatanut jossakin aiemmassa maailmassa.
+   Voitosta saa valtiaan palkinnon ja ohitettujen tasojen hopeat ilman ensivoiton tuplausta. */
+function kills(){if(!S.kills){S.kills={};for(const e of S.log||[])for(let k=1;k<=Math.floor(e.st/7);k++)S.kills[k]=(S.kills[k]||0)+1}return S.kills}
+const shortTo=()=>{const k=Math.floor((S.stage-1)/7)+1,b=k*7;return S.stage<b&&(kills()[k]||0)>=1?b:0};
+const skipPay=b=>{let t=0;for(let j=S.stage;j<b;j++)t+=rew(j);return Math.round(t*silverMul())};
+const prize=b=>{const r=ringsFor(b),p=picksFor(b);return `${r} ${r===1?'vuosirengas':'vuosirengasta'}${p?` ja ${p} ${p===1?'tarukortti':'tarukorttia'}`:''}`};
 
 /* ---------- apuja ---------- */
 const $=s=>document.querySelector(s);
@@ -652,7 +874,7 @@ function sched(){if(!AC)return;const on=!S.nomus&&!document.hidden;
 let SMK=false,EMB=false,IN={st:2,i:0,t:null};
 const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches);
 function smoke(mid,after){if(SMK||calm()){mid();if(after)after();return}
-  SMK=true;const cv=$('#fx'),cx=cv.getContext('2d'),d=Math.min(1.5,window.devicePixelRatio||1),W=cv.width=Math.round(innerWidth*d),H=cv.height=Math.round(innerHeight*d);cv.style.pointerEvents='auto';
+  SMK=true;const cv=$('#fx'),cx=cv.getContext('2d'),d=Math.min(1.5,window.devicePixelRatio||1),W=cv.width=Math.round((cv.clientWidth||innerWidth)*d),H=cv.height=Math.round((cv.clientHeight||innerHeight)*d);cv.style.pointerEvents='auto';
   const P=[];for(let i=0;i<54;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:(.16+Math.random()*.22)*Math.max(W,H),dx:(Math.random()-.5)*.25,dy:-.1-Math.random()*.3,e:Math.random()<.16,o:Math.random()*.25});
   const T1=430,T2=900,t0=performance.now();let done=false;snd('smoke');
   (function tick(now){const t=now-t0;let k=t/T1;
@@ -682,18 +904,19 @@ function render(){
   $('#rc').innerHTML=CONE+S.cones;$('#rr').innerHTML=RING+S.rings;
   document.querySelectorAll('#nav button').forEach(b=>{b.classList.toggle('on',b.dataset.v===V.tab);
     const dot=(b.dataset.v==='shop'&&S.chests>0)||(b.dataset.v==='kelo'&&ringGain()>0&&V.tab!=='kelo');b.innerHTML=b.textContent+(dot?'<i></i>':'')});
-  $('#view').innerHTML=({home:vHome,deck:vDeck,shop:vShop,kelo:vKelo})[V.tab]();
+  $('#view').className='v'+V.tab;$('#view').innerHTML=({home:vHome,deck:vDeck,shop:vShop,kelo:vKelo})[V.tab]();
 }
 const SN=['Kalevala','Tuonela','Pohjola','Pimeys'];
-function vHome(){const cur=S.stage,sel=Math.max(1,Math.min(V.sel||cur,cur)),o=stg(sel),first=sel===cur;V.sel=sel;
-  let h=`<div class="yr"><b>Maailma ${S.runs+1}</b><span>${cur>28?'Ikiyö':SN[Math.floor((cur-1)/7)]} · taso ${cur}</span></div><div class="path">`;
-  for(let q=0;q<4;q++){h+=`<div class="sea s${q}"><b>${SN[q]}</b><div class="nodes">`;
-    for(let i=1;i<=7;i++){const n=q*7+i,d=stg(n);h+=`<button class="nd${n<cur?' done':n===cur?' cur':' lock'}${i===7?' boss':''}${n===sel?' on':''}" data-a="node" data-v="${n}"${n>cur?' disabled':''} aria-label="Taso ${n}: ${d.n}">${n>cur&&i!==7?n:`<span class="g">${d.e}</span>`}</button>`}
+function vHome(){const cur=S.stage,sc=shortTo(),sel=sc&&V.sel===sc?sc:Math.max(1,Math.min(V.sel||cur,cur)),o=stg(sel),short=sel>cur,first=sel===cur||short;V.sel=sel;
+  let h=`<div class="yr"><b>Maailma ${S.runs+1}</b><span>${cur>28?'Ikiyö':SN[Math.floor((cur-1)/7)]} · taso ${cur}</span></div>${om()?`<button class="omen" data-a="omen"><b>Enne: ${om().n}.</b> ${om().x}</button>`:''}<div class="path">`;
+  for(let q=0;q<4;q++){h+=`<div class="sea s${q}"><b>${SN[q]}<small>${Math.max(0,Math.min(7,cur-1-q*7))}/7</small></b><div class="nodes">`;
+    for(let i=1;i<=7;i++){const n=q*7+i,d=stg(n);h+=`<button class="nd${n<cur?' done':n===cur?' cur':' lock'}${i===7?' boss':''}${n===sc?' sc':''}${n===sel?' on':''}" data-a="node" data-v="${n}"${n>cur&&n!==sc?' disabled':''} aria-label="Taso ${n}: ${d.n}${n===sc?', oikopolku':''}">${n>cur&&i!==7?n:`<span class="g">${d.e}</span>`}</button>`}
     h+='</div></div>'}
   if(cur>28)h+=`<div class="sea s4"><b>Ikiyö</b><div class="nodes"><button class="nd cur${sel===cur?' on':''}" data-a="node" data-v="${cur}" aria-label="Taso ${cur}"><span class="g">${stg(cur).e}</span></button><span class="more">taso ${cur} · paras ${S.best}</span></div></div>`;
-  const r=Math.round(rew(sel)*(first?2:1)*(1+.15*S.rings));
-  h+=`</div><div class="opp"><div class="oav"><span class="g">${o.e}</span></div><div class="ot"><small>Taso ${sel}${o.boss?' · valtias':''}${first?'':' · uusinta'}</small><h2>${o.n}</h2><p class="q">”${o.q}”</p><p class="meta">${E(sel)?`Vastustajan kortit ${E(sel)>0?'+':'−'}${Math.abs(E(sel))} voimaa · `:''}Voitosta ${CONE}${r}${o.boss&&first?' ja Sotasaalis':''}</p>${o.rule?`<p class="rule">${o.rule}</p>`:''}</div><button class="big" data-a="fight">Taistele</button></div>`;
-  if(ringGain()>0&&S.losses>0)h+=`<p class="note">Tuntuuko tiukalta? Puu-välilehdellä voit antaa pimeyden tulla: maailma alkaa alusta, mutta saat ${ringGain()} ${ringGain()>1?'vuosirengasta':'vuosirenkaan'} ja pysyvän tarukortin.</p>`;
+  const r=Math.round(rew(sel)*(first?2:1)*silverMul())+(short?skipPay(sel):0);
+  h+=`</div><div class="opp"><div class="oav"><span class="g">${o.e}</span></div><div class="ot"><small>Taso ${sel}${o.boss?' · valtias':''}${short?' · oikopolku':first?'':' · uusinta'}</small><h2>${o.n}</h2><p class="q">”${o.q}”</p><p class="meta">${E(sel)?`Vastustajan kortit ${E(sel)>0?'+':'−'}${Math.abs(E(sel))} voimaa · `:''}Voitosta ${CONE}${r}${o.boss&&first?' ja Sotasaalis':''}${short?` <small>(josta ${skipPay(sel)} ohitetuista tasoista)</small>`:''}</p>${o.rule?`<p class="rule">${o.rule}</p>`:''}</div><button class="big" data-a="fight">${short?'Haasta suoraan':'Taistele'}</button></div>`;
+  if(sc&&!short)h+=`<p class="note"><b>Oikopolku:</b> ${stg(sc).n} on kaatunut käsiisi jo aiemmassa maailmassa, joten voit haastaa hänet suoraan ja ohittaa välitasot. Napauta rivin viimeistä ruutua.</p>`;
+  if(ringGain()>0&&S.losses>0)h+=`<p class="note">Tuntuuko tiukalta? Puu-välilehdellä voit antaa pimeyden tulla. Palkintosi olisi nyt ${prize(bossN())}, seuraavan valtiaan jälkeen ${prize(bossN()+1)}.</p>`;
   return h}
 function lvb(id){const l=lvl(id),can=S.cones>=upC(l)*(C[id].r===3?2:1);return `<i class="lv${can?' can':''}">Taso ${l}${can?' ▲':''}</i>`}
 const UNK=r=>`<div class="card sm unk r${r}"><div class="in"><div class="art"><span class="emo">?</span></div><div class="nm">???</div></div></div>`;
@@ -708,7 +931,7 @@ function vDeck(){const cmp=S.sort==='r'?byR:byC,dk=S.deck.slice().sort(cmp),inD=
   return h+'</div>'}
 const OP=[60,150,340];
 function genOffer(){S.offer=shuf(POOL.filter(id=>!S.owned[id])).slice(0,3)}
-function vShop(){const ex=S.rings>=8?1:0,off=(S.offer||[]).filter(id=>!S.owned[id]);
+function vShop(){const ex=S.rings>=10?1:0,off=(S.offer||[]).filter(id=>!S.owned[id]);
   let h='<h2 class="vh">Kauppa</h2>';
   if(S.chests)h+=`<div class="pack"><div class="pka g2">⌘</div><h2>Sotasaalis</h2><p>Otettu kaatuneelta valtiaalta. Vielä lämmin. ${5+ex} korttia, ainakin yksi harvinainen.</p><button class="big" data-a="buy" data-v="2">Avaa ilmaiseksi (${S.chests})</button></div>`;
   h+=`<div class="pack"><div class="pka">3</div><h2>Tuohikontti</h2><p>${3+ex} korttia. Edellinen omistaja ei enää tarvitse näitä.</p><button class="big" data-a="buy" data-v="0"${S.cones<70?' disabled':''}>Osta ${CONE}70</button></div>`;
@@ -716,16 +939,50 @@ function vShop(){const ex=S.rings>=8?1:0,off=(S.offer||[]).filter(id=>!S.owned[i
   h+=`<div class="pack"><div class="pka">${3+ex}</div><h2>Valtakunnan kontti</h2><p>${3+ex} korttia yhdestä valtakunnasta. Kun tiedät, minkä joukon ympärille pakkasi rakennat.</p><div class="rp">${'MVTK'.split('').map(t=>`<button class="big rk t${t}" data-a="buy" data-v="${t}"${S.cones<100?' disabled':''}>${TN[t]} ${CONE}100</button>`).join('')}</div></div>`;
   if(off.length)h+=`<h2 class="vh">Kulkukauppias <small>valikoima vaihtuu joka taistelun jälkeen</small></h2><div class="offs">${off.map(id=>`<div class="off">${card(id,{cls:'sm',at:`data-a="peek" data-v="${id}" role="button" tabindex="0"`})}<button class="big" data-a="buyc" data-v="${id}"${S.cones<OP[C[id].r]?' disabled':''} aria-label="Osta ${C[id].n}">${CONE}${OP[C[id].r]}</button></div>`).join('')}</div>`;
   return h+`<p class="note">Tuplakortit sulatetaan hopeaksi: tavallinen 8, erikoinen 20, harvinainen 50. Tarukortteja ei saa kaupasta. Ne ansaitaan pimeydessä.</p>`}
-function ringsSVG(n,pend){const tot=Math.max(n+pend,5),step=86/(tot+1);
-  let s='<svg viewBox="-110 -110 220 220" class="kelo" role="img" aria-label="Maailmanpuun poikkileikkaus, vuosirenkaita '+n+'"><circle r="106" fill="#17100b"/><circle r="99" fill="#a98b5c"/><circle r="99" fill="none" stroke="#7d6238" stroke-width="6"/>';
-  for(let i=1;i<=n+pend;i++){const r=7+i*step,big=i%3===0;s+=`<ellipse rx="${r.toFixed(1)}" ry="${(r*(.95+.04*Math.sin(i*2.1))).toFixed(1)}" transform="rotate(${i*37})" fill="none" stroke="${i>n?'#f3d98a':big?'#8f2a1f':'#4a2f17'}" stroke-width="${big?2.6:1.5}"${i>n?' stroke-dasharray="4 5"':''}/>`}
-  return s+'<circle r="3.5" fill="#2e1b0d"/><path d="M0 0L60 -74M0 0L-88 30" stroke="#2e1b0d" stroke-width="1.2" opacity=".6"/></svg>'}
-function vKelo(){const g=ringGain(),R=S.rings;
-  const P=[[1,'Jokainen rengas: +15 % hopeaa voitoista'],[2,'Jokainen uusi maailma alkaa ilmaisella Sotasaaliilla'],[3,'Kaikki korttisi +1 voimaa (sama uudestaan joka kolmannella renkaalla)'],[4,'Aloituskädessä 4 korttia'],[8,'Jokaisessa kontissa ja arkussa +1 kortti']];
-  let h=`<h2 class="vh">Maailmanpuu</h2>${ringsSVG(R,g)}<p class="kc"><b>${R}</b> vuosirengasta${g?` · kasvamassa +${g}`:''}</p>
-  <p class="note">Kun matka tyssää, anna pimeyden tulla. Louhi lukitsee auringon ja kuun vuoreen, ja maailma syntyy uudelleen sotkan munasta. Hopeat, kortit ja tasot katoavat. Maailmanpuuhun kasvaa rengas jokaisesta tässä maailmassa kaadetusta valtiaasta, ja saat valita tarukortin, joka muistaa kaiken.</p>
-  <div class="sleep"><button class="big" data-a="sleep"${g?'':' disabled'}>${g?`Anna pimeyden tulla: +${g} ${g>1?'rengasta':'rengas'} ja tarukortti`:'Kaada ensin Untamo (taso 7)'}</button></div>
-  <h2 class="vh">Renkaiden voima</h2>`+P.map(([n,t])=>`<div class="perk${R>=n?' has':''}"><span>${R>=n?'✓':n}</span><div>${t}${n===3&&ringB()?` <b>Nyt +${ringB()}.</b>`:''}</div></div>`).join('');
+/* Maailmanpuun poikkileikkaus: rosoinen kaarna, elävät vuosirenkaat, halkeamat ja hehkuva ydin.
+   Joka neljäs rengas (voimarengas) on veripunainen, kasvamassa olevat renkaat hehkuvat kultaisina katkoviivoina. */
+function ringsSVG(n,pend,marks){const tot=Math.max(n+pend,7),R0=9,R1=86,step=(R1-R0)/(tot+.4),P=6.2832;
+  const rr=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+  const blob=(R,i,amp)=>{const a=rr(i,1)*P,b=rr(i,2)*P,c=rr(i,3)*P;let d='';
+    for(let k=0;k<72;k++){const t=k/72*P,r=R*(1+amp*(.5*Math.sin(2*t+a)+.3*Math.sin(3*t+b)+.2*Math.sin(5*t+c)));d+=(k?'L':'M')+(Math.cos(t)*r).toFixed(1)+' '+(Math.sin(t)*r).toFixed(1)}return d+'Z'};
+  let bark='';for(let k=0;k<70;k++){const t=k/70*P,r=101+rr(k,7)*7-(k%6===0?5:0);bark+=(k?'L':'M')+(Math.cos(t)*r).toFixed(1)+' '+(Math.sin(t)*r).toFixed(1)}
+  const crack=(ang,len,w,k)=>{let a='',b='';const N=7;for(let q=0;q<=N;q++){const f=q/N,r=4+f*(len-4),j=(rr(q,k)-.5)*.16,t=ang+j,wd=w*Math.pow(Math.sin(f*3.1416),.7)*(.6+rr(q,k+9)*.8);
+      a+=(q?'L':'M')+(Math.cos(t)*r-Math.sin(t)*wd).toFixed(1)+' '+(Math.sin(t)*r+Math.cos(t)*wd).toFixed(1);b=`L${(Math.cos(t)*r+Math.sin(t)*wd).toFixed(1)} ${(Math.sin(t)*r-Math.cos(t)*wd).toFixed(1)}`+b}
+    return `<path d="${a}${b}Z" fill="#070403"/><path d="${a}" fill="none" stroke="#d2ad78" stroke-width=".5" opacity=".28"/>`};
+  let rings='',glow='';
+  for(let i=1;i<=tot;i++){const R=R0+i*step,d=blob(R,i,.038);
+    if(i>n+pend){rings+=`<path d="${d}" stroke="#2a190b" stroke-width=".8" opacity=".22"/>`;continue}
+    if(i>n){glow+=`<path d="${d}" stroke="#ffcf7a" stroke-width="${Math.min(3.2,step*.6).toFixed(2)}" opacity=".4"/>`;rings+=`<path d="${d}" stroke="#f6dc94" stroke-width="${Math.min(1.5,step*.3).toFixed(2)}" stroke-dasharray="3.5 4.5" stroke-linecap="round"/>`;continue}
+    if(i%4===0){const w=Math.min(3.6,step*.62);glow+=`<path d="${d}" stroke="#e0452f" stroke-width="${(w*1.3).toFixed(2)}" opacity=".45"/>`;rings+=`<path d="${d}" stroke="#3d0c08" stroke-width="${w.toFixed(2)}"/><path d="${d}" stroke="#a8301f" stroke-width="${(w*.55).toFixed(2)}"/>`;continue}
+    rings+=`<path d="${blob(R+Math.min(1.3,step*.28),i,.038)}" stroke="#d9b684" stroke-width=".7" opacity=".26"/><path d="${d}" stroke="#150b05" stroke-width="${Math.min(1.2+rr(i,4)*1.4,step*.5).toFixed(2)}" opacity=".92"/>`}
+  let nick='';for(let k=0;k<Math.min(marks||0,40);k++){const t=-1.5708+k*.155,c=Math.cos(t),q=Math.sin(t);nick+=`<path d="M${(c*93.5).toFixed(1)} ${(q*93.5).toFixed(1)}L${(c*100).toFixed(1)} ${(q*100).toFixed(1)}" stroke="#e6b964" stroke-width="1.5" stroke-linecap="round" opacity=".85"/>`}
+  return `<svg viewBox="-112 -112 224 224" class="kelo" role="img" aria-label="Maailmanpuun poikkileikkaus, vuosirenkaita ${n}${pend?', kasvamassa '+pend:''}"><defs>
+   <radialGradient id="kw" cx=".4" cy=".36" r=".78"><stop stop-color="#94723f"/><stop offset=".5" stop-color="#5e4426"/><stop offset="1" stop-color="#21150a"/></radialGradient>
+   <radialGradient id="kv"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".82"/></radialGradient>
+   <radialGradient id="ke"><stop stop-color="#ffd98a"/><stop offset=".35" stop-color="#e0842f" stop-opacity=".55"/><stop offset="1" stop-color="#c8541a" stop-opacity="0"/></radialGradient>
+   <filter id="kr" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".085" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.4"/></filter>
+   <filter id="kg" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".75 .1" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .03  0 0 0 0 .01  1.9 0 0 0 -.72"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+   <filter id="kb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter>
+   <clipPath id="kc"><path d="${blob(91,99,.03)}"/></clipPath></defs>
+   <path d="${bark}Z" fill="#090605" filter="url(#kr)"/><path d="${bark}Z" fill="none" stroke="#3a2a1c" stroke-width="1.2" opacity=".6" filter="url(#kr)"/>
+   <path d="${blob(96,98,.03)}" fill="#22150b" filter="url(#kr)"/>
+   <g clip-path="url(#kc)"><rect x="-112" y="-112" width="224" height="224" fill="url(#kw)"/>
+    <rect x="-112" y="-112" width="224" height="224" filter="url(#kg)" opacity=".75"/>
+    <g fill="none" filter="url(#kb)">${glow}</g>
+    <g fill="none" stroke-linejoin="round" filter="url(#kr)">${rings}</g>
+    ${crack(.62,93,2.1,11)}${crack(2.5,56,1.3,12)}${crack(4.05,72,1.6,13)}${crack(5.4,38,1,14)}
+    <path d="${blob(89,99,.03)}" fill="none" stroke="#f0d6a0" stroke-width="2.5" opacity=".22" transform="translate(-1.6 -1.8)" filter="url(#kb)"/>
+    <circle r="112" fill="url(#kv)"/></g>
+   ${nick}<circle r="17" fill="url(#ke)" class="kemb"/><path d="${blob(2.6,97,.2)}" fill="#120904"/></svg>`}
+function vKelo(){const b=bossN(),g=ringGain(),R=S.rings;
+  const P=[[1,'Jokainen rengas: +10 % hopeaa voitoista'],[2,'Jokainen uusi maailma alkaa ilmaisella Sotasaaliilla'],[4,'Kaikki korttisi +1 voimaa (sama uudestaan joka neljännellä renkaalla)'],[5,'Aloituskädessä 4 korttia'],[10,'Jokaisessa kontissa ja arkussa +1 kortti']];
+  let h=`<h2 class="vh">Maailmanpuu</h2>${ringsSVG(R,g,S.runs)}<p class="kc"><b>${R}</b> vuosirengasta${g?` · kasvamassa +${g}`:''}</p>
+  <p class="note">Kun matka tyssää, anna pimeyden tulla. Louhi lukitsee auringon ja kuun vuoreen, ja maailma syntyy uudelleen sotkan munasta. Hopeat, kortit ja tasot katoavat. Mitä pidemmälle ehdit ennen pimeää, sitä enemmän Maailmanpuu kasvaa ja sitä useampi tarukortti muistaa sinut.</p>
+  <h2 class="vh">Pimeyden palkinto <small>jos pimeys tulee valtiaan jälkeen</small></h2>`;
+  for(let k=1;k<=Math.max(4,b+1);k++){const d=stg(k*7);h+=`<div class="perk${k<=b?' has':''}${k===b?' now':''}"><span>${k<=b?'✓':k}</span><div><b>${d.n}</b> <small>taso ${k*7}</small><br>${prize(k)}</div></div>`}
+  h+=`<p class="note">${S.runs?'Tarukortteja saa toisesta valtiaasta alkaen: yhden jokaisesta valtiaasta ensimmäisen jälkeen.':'Aivan ensimmäinen pimeys antaa tarukortin jo ensimmäisestä valtiaasta. Sen jälkeen tarukortteja saa vasta toisesta valtiaasta alkaen.'}</p>
+  <div class="sleep"><button class="big" data-a="sleep"${g?'':' disabled'}>${g?`Anna pimeyden tulla: ${prize(b)}`:'Kaada ensin Untamo (taso 7)'}</button></div>
+  <h2 class="vh">Renkaiden voima</h2>`+P.map(([n,t])=>`<div class="perk${R>=n?' has':''}"><span>${R>=n?'✓':n}</span><div>${t}${n===4&&ringB()?` <b>Nyt +${ringB()}.</b>`:''}</div></div>`).join('');
   h+=`<h2 class="vh">Tarukortit <small>${LEG.filter(lvl).length}/${LEG.length}</small></h2><div class="grid">`+LEG.map(id=>lvl(id)?own1(id,S.deck.includes(id)):UNK(3)).join('')+'</div>';
   return h+`<p class="stat">Voittoja ${S.wins} · tappioita ${S.losses} · maailmoja nähty ${S.runs+1} · paras taso ${Math.max(S.best,S.stage-1)}</p>`}
 
@@ -743,7 +1000,7 @@ function mc(g,ci,x){const d=C[ci.id],p=pw(g,ci);return `<button class="mc t${d.t
 function stc(p){const h=hById(p.u),d=C[h.id];return `<button class="mc st t${d.t} r${d.r<0?'x':d.r}" data-a="unstage" data-v="${p.u}" aria-label="Peru ${d.n}"><span class="e">${d.e}</span><b class="p">${d.p+(d.toEnemy?-h.bo:h.bo)}</b></button>`}
 function drawB(){const g=B.g,bt=$('#battle');B.st=B.st.filter(p=>hById(p.u));
   const en=g.en[0]-(B.busy?0:B.st.reduce((a,p)=>a+costOf(g,0,hById(p.u)),0)),selH=B.sel&&hById(B.sel);
-  let h=`<div class="bt-top"><span class="av"><span class="g">${B.o.e}</span></span><div class="who"><b>${B.o.n}</b><small>kädessä ${g.hand[1].length} korttia${B.E?` · kortit ${B.E>0?'+':'−'}${Math.abs(B.E)}`:''}</small></div><div class="turn">Vuoro <b>${Math.min(g.turn,6)}</b>/6</div><button class="rb" data-a="quit" aria-label="Luovuta">✕</button></div><div class="lanes">`;
+  let h=`<div class="bt-top"><span class="av"><span class="g">${B.o.e}</span></span><div class="who"><b>${B.o.n}</b><small>kädessä ${g.hand[1].length} korttia${B.E?` · kortit ${B.E>0?'+':'−'}${Math.abs(B.E)}`:''}</small></div><div class="turn">Vuoro <b>${Math.min(g.turn,g.T)}</b>/${g.T}${g.om?`<button class="om" data-a="omen">${g.om.n}</button>`:''}</div><button class="rb" data-a="quit" aria-label="Luovuta">✕</button></div><div class="lanes">`;
   for(let l=0;l<3;l++){const ld=LOC[g.locs[l].id],a=lp(g,l,0),b=lp(g,l,1);
     const sm=B.st.filter(p=>p.l===l&&!C[hById(p.u).id].toEnemy),se=B.st.filter(p=>p.l===l&&C[hById(p.u).id].toEnemy);
     const ok=selH&&!B.busy&&!whyNot(selH,l);
@@ -757,7 +1014,7 @@ function drawB(){const g=B.g,bt=$('#battle');B.st=B.st.filter(p=>hById(p.u));
     const hist=B.hist.length?`<button class="lnk" data-a="hist">Viime vuoron tapahtumat</button>`:'';
     h+=`<div class="info">${B.warn?`<span>${B.warn}</span>`:selH?`<span><b>${C[selH.id].n}</b> (${TN[C[selH.id].t]}) ${C[selH.id].x||'Ei kykyä. Pelkkää voimaa.'}</span>`:`<span>Valitse kortti kädestä ja napauta sitten paikkaa. ${hist}</span>`}</div>
      <div class="hand t${hand.length}">${hand.map(x=>{const c=costOf(g,0,x),nw=!B.seen.has(x.u);if(nw)B.seen.add(x.u);return card(x.id,{bo:x.bo,c,cls:'sm'+(B.sel===x.u?' sel':'')+(c>en?' no':'')+(nw?' deal':''),at:`data-a="pick" data-v="${x.u}" role="button" tabindex="0"${nw?` style="animation-delay:${nn++*150}ms"`:''}`})}).join('')}</div>`}
-  h+=`<div class="ctl"><div class="sisu"><div>Mahti <b>${en}</b>/${B.busy?B.emax:(B.emax=g.en[0])}</div><small>Pakassa ${g.deck[0].length} ${g.deck[0].length===1?'kortti':'korttia'}</small></div><button class="big" data-a="end"${B.busy||B.hold?' disabled':''}>${g.turn>=6?'Pelaa viimeinen vuoro':'Lopeta vuoro'}</button></div>`;
+  h+=`<div class="ctl"><div class="sisu"><div>Mahti <b>${en}</b>/${B.busy?B.emax:(B.emax=g.en[0])}</div><small>Pakassa ${g.deck[0].length} ${g.deck[0].length===1?'kortti':'korttia'}</small></div><button class="big" data-a="end"${B.busy||B.hold?' disabled':''}>${g.turn>=g.T?'Pelaa viimeinen vuoro':'Lopeta vuoro'}</button></div>`;
   bt.innerHTML=h;
   for(let i=0;i<nn;i++)setTimeout(()=>snd('deal'),i*150);
   const cur={};for(const c of brd(g))cur[c.u]=pw(g,c);
@@ -765,7 +1022,7 @@ function drawB(){const g=B.g,bt=$('#battle');B.st=B.st.filter(p=>hById(p.u));
   B.prev=cur}
 function fight(s,quick){if(S.deck.length!==12)return modal(`<h2>Pakka on vajaa</h2><p>Pakassa pitää olla tasan 12 korttia. Nyt niitä on ${S.deck.length}.</p><div class="row"><button class="big" data-a="tab" data-v="deck">Pakkaan</button></div>`);
   const o=stg(s),e=E(s);
-  const g=newGame(S.deck.map(id=>({id,bo:bo(id)})),ARCH[o.arch].map(id=>({id,bo:e})),{locs:shuf((s<=3?EASY:Object.keys(LOC)).slice()).slice(0,3),h0:S.rings>=4?4:3,tok:o.tok});
+  const g=newGame(S.deck.map(id=>({id,bo:bo(id)})),ARCH[o.arch].map(id=>({id,bo:e})),{locs:shuf((s<=3?EASY:Object.keys(LOC)).slice()).slice(0,3),h0:S.rings>=5?4:3,tok:o.tok,om:om()});
   const nb={g,stage:s,o,E:e,sel:null,st:[],busy:false,hold:true,prev:{},pop:new Set,seen:new Set,hist:[],spot:null,skip:null,warn:'',noise:Math.max(1,10-s/2),dumb:Math.max(0,.55-.045*s)};
   nb.ai=aiPlan(g,1,nb.noise,nb.dumb);
   const show=()=>{closeM();B=nb;$('#battle').hidden=false;drawB()};
@@ -784,11 +1041,12 @@ async function endTurn(){if(!B||B.busy||B.hold)return;B.busy=true;B.sel=null;B.w
   B.st=[];B.spot=null;
   if(g.over){drawB();return finish()}
   B.ai=aiPlan(g,1,B.noise,B.dumb);B.busy=false;drawB()}
-function finish(){const g=B.g,R=lead(g),s=B.stage,first=s===S.stage;let ex=0;
+function finish(){const g=B.g,R=lead(g),s=B.stage,short=s>S.stage,first=s===S.stage||short,skip=short?skipPay(s):0,nskip=short?s-S.stage:0;let ex=0;
   for(let l=0;l<3;l++)if(R.ln[l]===0){ex+=LOC[g.locs[l].id].cones||0;for(const ci of g.locs[l].sides[0])ex+=C[ci.id].cones||0}
   let c,t,x='';
-  if(R.win===0){c=Math.round(rew(s)*(first?2:1)*(1+.15*S.rings));S.wins++;t='Voitto';snd('win');
-    if(first){S.stage++;S.best=Math.max(S.best,s);V.sel=S.stage;
+  if(R.win===0){c=Math.round(rew(s)*(first?2:1)*silverMul())+skip;S.wins++;t='Voitto';snd('win');
+    if(first){S.stage=s+1;S.best=Math.max(S.best,s);V.sel=S.stage;
+      if(short)x+=`<p><b>Oikopolku:</b> ohitit ${nskip} ${nskip===1?'tason':'tasoa'} ja sait niistä ${skip} hopeaa.</p>`;
       if(s%7===0){S.chests++;x+=`<p>Valtias kaatui. Sait <b>Sotasaaliin</b>, avaa se Kaupassa. Maailmanpuuhun on kasvamassa uusi rengas.</p>`}
       if(s===28)x+=`<p><b>Louhi on lyöty.</b> Aurinko ja kuu pääsivät vuoresta. Polku jatkuu silti: Ikiyössä mitataan, kuinka pitkälle pakkasi kantaa.</p>`}}
   else{c=Math.round(rew(s)*(R.win<0?.4:.2));S.losses++;t=R.win<0?'Tasapeli':'Tappio';snd('lose');
@@ -799,13 +1057,18 @@ function finish(){const g=B.g,R=lead(g),s=B.stage,first=s===S.stage;let ex=0;
 
 /* ---------- pakkaukset ja pimeys ---------- */
 function roll(boost,src){const r=Math.random(),q=boost?(r<.12?2:r<.45?1:0):(r<.07?2:r<.32?1:0),p=src.filter(id=>C[id].r===q);return p.length?p[rnd(p.length)]:src[rnd(src.length)]}
-function openPack(kind){const realm=typeof kind==='string',src=realm?POOL.filter(id=>C[id].t===kind):POOL,n=(realm||!kind?3:5)+(S.rings>=8?1:0),ids=[];
+function openPack(kind){const realm=typeof kind==='string',src=realm?POOL.filter(id=>C[id].t===kind):POOL,n=(realm||!kind?3:5)+(S.rings>=10?1:0),ids=[];
   if(!realm&&kind){const p=POOL.filter(id=>C[id].r===2);ids.push(p[rnd(p.length)])}
   while(ids.length<n)ids.push(roll(!realm&&kind,src));shuf(ids);
   PK=ids.map(id=>{if(S.owned[id]){const c=DUPE[C[id].r];S.cones+=c;return{id,c}}S.owned[id]=1;return{id,nw:1}});save();
   modal(`<h2>${realm?TN[kind]+'n kontti':kind===2?'Sotasaalis':kind?'Pohjolan Arkku':'Tuohikontti'}</h2><p>Napauta kortteja kääntääksesi ne.</p><div class="pkg">${PK.map((r,i)=>`<div class="fc q${C[r.id].r}" data-i="${i}"><div class="bk" data-a="flip" data-v="${i}" role="button" tabindex="0" aria-label="Käännä kortti">⌘</div><div class="fr">${card(r.id,{cls:'sm'})}<small class="${r.nw?'nw':''}">${r.nw?'Uusi!':`Tupla: +${r.c} ${CONE}`}</small></div></div>`).join('')}</div><div class="row"><button class="big" data-a="flipall" id="fa">Käännä kaikki</button></div>`,true)}
 function flipDone(){if(!document.querySelector('.fc:not(.open)')){const b=$('#fa');if(b){b.textContent='Valmis';b.dataset.a='pkdone'}}}
-function mPick(){modal(`<h2>Maailma syntyy uudelleen</h2><p>Sotka muni taas. Kaikki on uutta, mutta yksi muistaa vanhan maailman. Valitse tarukortti. Se kulkee mukanasi maailmasta toiseen.</p>${S.pick.map(id=>`<div class="pk3">${card(id,{cls:'sm',bo:ringB()})}<div><b>${C[id].n}</b><p>${C[id].x}</p><button class="big" data-a="choose" data-v="${id}">Valitse</button></div></div>`).join('')}`,true)}
+function mPick(){modal(`<h2>Maailma syntyy uudelleen</h2><p>Sotka muni taas. Kaikki on uutta, mutta joku muistaa vanhan maailman. Valitse tarukortti. Se kulkee mukanasi maailmasta toiseen.</p>${omenLine()}${(S.picks||1)>1?`<p><b>Valintoja jäljellä ${S.picks}.</b></p>`:''}${S.pick.map(id=>`<div class="pk3">${card(id,{cls:'sm',bo:ringB()})}<div><b>${C[id].n}</b><p>${C[id].x}</p><button class="big" data-a="choose" data-v="${id}">Valitse</button></div></div>`).join('')}`,true)}
+/* arpoo seuraavat valintavaihtoehdot; jos kaikki tarukortit on jo, loput valinnat vahvistavat satunnaisia tarukortteja */
+function nextPick(){const up=[];S.pick=null;if(!(S.picks>0))return up;const un=LEG.filter(id=>!S.legends[id]);
+  if(un.length){S.pick=shuf(un).slice(0,3);return up}
+  while(S.picks>0){const id=LEG[rnd(LEG.length)];S.legends[id]++;up.push(id);S.picks--}
+  return up}
 function newDeck(){const d=START.slice(),used=new Set;
   for(const id of LEG.filter(i=>S.legends[i])){let bi=-1,bd=99;d.forEach((x,i)=>{if(used.has(i))return;const k=Math.abs(C[x].c-C[id].c);if(k<bd){bd=k;bi=i}});if(bi>=0){d[bi]=id;used.add(bi)}}
   return d}
@@ -829,6 +1092,7 @@ const ACT={
  end2(){closeM();endTurn()},
  end3(){S.noask=1;save();closeM();endTurn()},
  hist(){const t=Math.max(...B.hist.map(e=>e.t));modal(`<h2>Vuoron ${t} tapahtumat</h2>`+B.hist.filter(e=>e.t===t).map(e=>`<div class="hrow"><small>${e.s?B.o.n:'Sinä'}</small><b>${C[e.id].n}</b><p>${e.ok?(C[e.id].x||'Ei kykyä. Pelkkää voimaa.'):'Ei mahtunut paikkaan ja palasi käteen.'}</p></div>`).join('')+`<div class="row"><button class="big" data-a="close">Sulje</button></div>`)},
+ omen(){const m=(B&&B.g.om)||om();if(m)modal(`<h2>Enne: ${m.n}</h2><p><b>${m.x}</b></p><p class="fla"><i>${m.f}</i></p><p><small>Enne koskee molempia pelaajia ja vaihtuu, kun maailma syntyy uudelleen.</small></p><div class="row"><button class="big" data-a="close">Selvä</button></div>`)},
  itap(){if(IN.st===0){IN.st=1;introNext()}else if(IN.st===1)introNext()},
  iskip(){IN.st=1;IN.i=ILINES.length;introNext()},
  istart(){S.intro=1;save();smoke(()=>{$('#intro').hidden=true})},
@@ -853,15 +1117,19 @@ const ACT={
  flip(v,el){const fc=el.closest('.fc');fc.classList.add('open');snd(C[PK[+v].id].r===2?'rare':'flip');flipDone()},
  flipall(){document.querySelectorAll('.fc:not(.open)').forEach(f=>f.classList.add('open'));snd(PK.some(r=>C[r.id].r===2)?'rare':'flip');flipDone()},
  pkdone(){PK=null;closeM();render()},
- sleep(){const g=ringGain();if(!g)return;modal(`<h2>Tulkoon pimeys?</h2><p>Louhi vie auringon ja kuun. <b>Menetät</b> hopeat, tavalliset kortit ja niiden tasot, ja polku alkaa Kalevalasta.</p><p><b>Saat</b> ${g} ${g>1?'vuosirengasta':'vuosirenkaan'} ja valita uuden tarukortin. Tarukortit ja niiden tasot säilyvät aina.</p><p><small>Mitä pidemmälle pääset ennen pimeää, sitä enemmän renkaita kasvaa: yksi jokaisesta kaadetusta valtiaasta.</small></p><div class="row"><button class="big" data-a="sleep2">Tulkoon pimeys</button><button class="sec" data-a="close">Ei vielä</button></div>`)},
- sleep2(){const g=ringGain();if(!g)return;const un=LEG.filter(id=>!S.legends[id]);
+ sleep(){const b=bossN(),g=ringGain();if(!g)return;const nx=stg((b+1)*7);
+  modal(`<h2>Tulkoon pimeys?</h2><p>Louhi vie auringon ja kuun. <b>Menetät</b> hopeat, tavalliset kortit ja niiden tasot, ja polku alkaa Kalevalasta. Tarukortit ja niiden tasot säilyvät aina.</p><p><b>Saat nyt:</b> ${prize(b)}.</p><p><b>Jos kaadat ensin seuraavan valtiaan</b> (${nx.n}, taso ${(b+1)*7}): ${prize(b+1)}.</p><div class="row"><button class="big" data-a="sleep2">Tulkoon pimeys</button><button class="sec" data-a="close">Ei vielä</button></div>`)},
+ sleep2(){const b=bossN(),g=ringGain();if(!g)return;const pk=picksFor(b);
+  const kl=kills();for(let k=1;k<=b;k++)kl[k]=(kl[k]||0)+1;
   S.log.push({y:S.runs+1,st:S.stage-1,r:g});S.best=Math.max(S.best,S.stage-1);S.rings+=g;S.runs++;S.cones=0;S.stage=1;V.sel=1;
   S.owned=Object.fromEntries(START.map(i=>[i,1]));S.chests=S.rings>=2?1:0;
-  let star='';if(un.length)S.pick=shuf(un).slice(0,3);else{star=LEG[rnd(LEG.length)];S.legends[star]++}
+  S.omen=pickOmen();S.picks=pk;const up=nextPick();
   S.deck=newDeck();genOffer();save();V.tab='home';snd('dark');render();
-  if(S.pick)mPick();else modal(`<h2>Maailma syntyy uudelleen</h2><p>Kaikki tarukortit ovat jo sinulla, joten <b>${C[star].n}</b> nousi tasolle ${S.legends[star]}.</p><div class="row"><button class="big" data-a="close">Uuteen maailmaan</button></div>`)},
- choose(v){if(!S.pick||!S.pick.includes(v))return;S.legends[v]=1;S.pick=null;S.deck=newDeck();save();snd('win');render();
-  modal(`<div class="cdm">${card(v,{cls:'big',bo:ringB()})}<h2>${C[v].n} muistaa sinut</h2><p>Tarukortit on lisätty pakkaan valmiiksi. Maailma ${S.runs+1} alkaa${S.chests?', ja Kaupassa odottaa ilmainen Sotasaalis':''}.</p><button class="big" data-a="close">Uuteen maailmaan</button></div>`)},
+  if(S.pick)return mPick();
+  modal(`<h2>Maailma syntyy uudelleen</h2><p>Maailmanpuuhun kasvoi ${g} ${g===1?'rengas':'rengasta'}.</p>${omenLine()}${up.length?`<p>Kaikki tarukortit ovat jo sinulla, joten vahvistuivat: ${up.map(i=>C[i].n).join(', ')}.</p>`:`<p>Tarukorttia ei tällä kertaa tullut. Sen saa, kun kaadat vähintään toisen valtiaan ennen pimeää.</p>`}<div class="row"><button class="big" data-a="close">Uuteen maailmaan</button></div>`)},
+ choose(v){if(!S.pick||!S.pick.includes(v))return;S.legends[v]=1;S.picks=Math.max(0,(S.picks||1)-1);const up=nextPick();S.deck=newDeck();save();snd('win');render();
+  if(S.pick)return mPick();
+  modal(`<div class="cdm">${card(v,{cls:'big',bo:ringB()})}<h2>${C[v].n} muistaa sinut</h2><p>${up.length?`Loput valinnat vahvistivat: ${up.map(i=>C[i].n).join(', ')}. `:''}Tarukortit on lisätty pakkaan valmiiksi. Maailma ${S.runs+1} alkaa${S.chests?', ja Kaupassa odottaa ilmainen Sotasaalis':''}.</p>${omenLine()}<button class="big" data-a="close">Uuteen maailmaan</button></div>`)},
  help(){modal(`<h2>Näin soditaan</h2><ul>
   <li><b>Kolme paikkaa, kuusi vuoroa.</b> Voitat, kun sinulla on lopussa enemmän voimaa kahdessa paikassa kolmesta.</li>
   <li><b>Mahti</b> kasvaa joka vuoro: vuorolla 3 sitä on kolme. Käyttämätön mahti ei säästy. Kortin hinta on sinisessä pallossa, voima hehkuvassa kuusikulmiossa.</li>
@@ -893,7 +1161,14 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[role="button"]')){e.preventDefault();e.target.click()}if(e.key==='Escape'&&!MLOCK)closeM()});
 document.addEventListener('visibilitychange',setMus);
 
-function start(){S=load();if(!S.offer)genOffer();V.sel=S.stage;render();introShow(!S.intro);if(S.pick)mPick()}
+/* iPhonen kotinäyttösovellus voi jättää sivun yläreunan turva-alueen verran vajaaksi: mitataan ja korjataan */
+function fit(){if(navigator.standalone!==true)return;const de=document.documentElement;de.style.removeProperty('--apph');
+  const port=innerHeight>=innerWidth,full=port?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),h=$('#app').getBoundingClientRect().height;
+  if(full-h>20&&full-h<240)de.style.setProperty('--apph',full+'px')}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,350));
+function start(){fit();setTimeout(fit,600);S=load();if(!S.offer)genOffer();
+  let newOmen=false;if(S.omen===undefined||(S.omen===null&&S.runs>0&&!S.omenSeen)){S.omen=S.runs>0?pickOmen():null;newOmen=!!S.omen;S.omenSeen=1;save()}
+  V.sel=S.stage;render();introShow(!S.intro);if(S.pick)mPick();else if(newOmen)modal(`<h2>Uutta: maailman enne</h2><p>Jokainen maailma saa tästä lähtien enteen: säännön, joka koskee molempia pelaajia ja vaihtuu, kun maailma syntyy uudelleen.</p>${omenLine()}<p class="fla"><i>${om().f}</i></p><div class="row"><button class="big" data-a="close">Selvä</button></div>`)}
 if(typeof window!=='undefined'){try{window.claude?.hot?.snapshot?.(()=>({}))}catch(e){}
   (window.claude?.hot?.ready)?window.claude.hot.ready(()=>start()):start()}
 </script>
