@@ -1,4 +1,4 @@
-# Pohjolan sota
+# Kalevala: Pohjolan sota
 
 Synkkä Kalevala-aiheinen keräilykorttipeli selaimeen. Koko peli on yhdessä tiedostossa (`index.html`), eikä se tarvitse palvelinta eikä asennuksia.
 

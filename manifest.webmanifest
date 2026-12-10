@@ -1,6 +1,6 @@
 {
-  "name": "Pohjolan sota",
-  "short_name": "Pohjolan sota",
+  "name": "Kalevala: Pohjolan sota",
+  "short_name": "Kalevala",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
